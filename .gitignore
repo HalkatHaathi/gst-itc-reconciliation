@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+__pycache__/
+node_modules/
+.venv/
+.next/
+world-out/
+!.env.example
+backups/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+.refs/
+.DS_Store

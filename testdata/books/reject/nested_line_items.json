@@ -1,0 +1,1 @@
+{"bills": [{"bill_number": "INV-9", "vendor_name": "Test Traders", "gstin": "24AAFCS1234K1ZI", "date": "2026-11-05", "line_items": [{"name": "Bolt", "rate": 10, "quantity": 5}, {"name": "Nut", "rate": 4, "quantity": 5}], "sub_total": 70}]}

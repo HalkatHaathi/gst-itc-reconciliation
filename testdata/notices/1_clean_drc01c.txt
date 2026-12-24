@@ -1,0 +1,9 @@
+FORM GST DRC-01C
+[See rule 88D]
+Intimation of difference in input tax credit available in FORM GSTR-2B and that availed in FORM GSTR-3B
+
+To,
+Kaveri Hardware & Packaging Pvt Ltd
+GSTIN: 27DLTCK9385X1ZY
+
+This intimation is issued on 12/12/2026 under rule 88D. For the month of November 2026 the input tax credit availed in FORM GSTR-3B exceeds the credit available in FORM GSTR-2B. The excess credit availed is ₹ 2,34,567.00. You are advised to pay the excess amount with interest, or reply explaining the reasons, on or before 19/12/2026.

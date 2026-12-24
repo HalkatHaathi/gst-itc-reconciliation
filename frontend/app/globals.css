@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Swiss/editorial look: white paper, near-black ink, hairline rules, one blue accent, big plain numerals.
+    ink    near-black, text and primary buttons
+    brand  one ink-blue: current location, links, focus, the portal series in charts
+    good/bad/warn/info  status hues, always paired with words, never the only signal
+*/
+:root {
+  --paper: oklch(1 0 0);
+  --canvas: oklch(0.99 0.002 250);
+  --ink: oklch(0.2 0.012 250);
+  --brand: oklch(0.45 0.17 258);
+  --font-sans: "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.3rem;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: color-mix(in oklab, var(--ink) 6%, var(--canvas));
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--ink) 4%, var(--paper));
+  --muted-foreground: color-mix(in oklab, var(--ink) 62%, var(--paper));
+  --accent: color-mix(in oklab, var(--ink) 6%, var(--paper));
+  --accent-foreground: var(--ink);
+  --destructive: var(--ink);
+  --border: color-mix(in oklab, var(--ink) 14%, var(--paper));
+  --input: color-mix(in oklab, var(--ink) 16%, var(--paper));
+  --ring: var(--brand);
+  /* status hues: always paired with words, never the only signal */
+  --good: oklch(0.42 0.1 155);
+  --bad: oklch(0.47 0.17 27);
+  --warn: oklch(0.47 0.1 65);
+  --info: oklch(0.45 0.14 258);
+  --chart-1: var(--ink); --chart-2: var(--brand); --chart-3: var(--ink); --chart-4: var(--brand); --chart-5: var(--ink);
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: color-mix(in oklab, var(--ink) 7%, var(--canvas));
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-4xl: 9999px;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; color-scheme: light; }
+  body { @apply bg-background text-foreground antialiased; font-size: 14px; line-height: 1.5; min-height: 100vh; }
+  h1 { @apply text-3xl font-semibold; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+  h2 { @apply text-lg font-semibold mt-10 mb-1; letter-spacing: -0.01em; }
+  h3 { @apply text-sm font-semibold mt-5 mb-1.5 text-muted-foreground; }
+  a { @apply text-brand underline-offset-4 hover:underline; }
+  ::selection { background: color-mix(in oklab, var(--brand) 22%, var(--paper)); }
+  td.num, th.num, td.text-right, th.text-right { font-variant-numeric: tabular-nums; }
+  textarea, input, select { font-size: 13px; }
+}
+
+/* page rhythm */
+.page { box-sizing: border-box; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 32px 56px; }
+.page-narrow { max-width: 880px; margin-left: 0; }
+.lede { @apply text-muted-foreground; max-width: 78ch; margin-top: 4px; }
+.muted { @apply text-muted-foreground; }
+.stack > * + * { margin-top: 12px; }
+@media (max-width: 900px) { .page { padding: 16px; } }
+
+@layer base {
+  label { @apply text-sm font-medium; }
+  label input:not([type="checkbox"]):not([type="radio"]), label textarea, label select { @apply mt-1.5 font-normal; }
+  table { font-size: 13px; }
+  tbody tr { @apply transition-colors hover:bg-muted/60; }
+  th { @apply text-xs font-medium text-muted-foreground; }
+  thead th { border-bottom: 1px solid var(--ink); }
+}
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 8px; top: 8px; z-index: 50; @apply rounded-md bg-foreground px-3 py-2 text-background; }
+
+/* A table with no rows says so, centred under its header. */
+[data-slot="table-container"]:has(tbody:empty)::after { content: "Nothing here yet."; display: block; padding: 2.5rem 1rem; text-align: center; @apply text-sm text-muted-foreground; }
+
+/* cards */
+.rule-t { border-top: 1px solid var(--border); }
+@layer base { :where(.page) h1 { font-size: 1.5rem; } }
+
+/* Native selects: our own chevron with room on the right, same on every dropdown. */
+select[data-slot="native-select"] {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+}

@@ -1,0 +1,388 @@
+[
+ {
+  "id": "P01",
+  "file": "invoices/img/P01.png",
+  "kind": "tax_invoice",
+  "scenario": "scan",
+  "expect": "clean",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Balaji Bolt & Nut Stores",
+   "supplier_gstin": "27PFDPB1990M1ZW",
+   "invoice_no": "INV-49",
+   "invoice_date": "06-11-2026",
+   "taxable": "4890.00",
+   "igst": "0.00",
+   "cgst": "440.10",
+   "sgst": "440.10",
+   "total": "5770.00"
+  }
+ },
+ {
+  "id": "P02",
+  "file": "invoices/img/P02.png",
+  "kind": "tax_invoice",
+  "scenario": "desk",
+  "expect": "clean",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Gujarat Packwell Industries",
+   "supplier_gstin": "24JVCPG5768L1Z1",
+   "invoice_no": "FKK/26-27/0012",
+   "invoice_date": "08-11-2026",
+   "taxable": "16476.00",
+   "igst": "2965.68",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "19442.00"
+  }
+ },
+ {
+  "id": "P03",
+  "file": "invoices/img/P03.png",
+  "kind": "tax_invoice",
+  "scenario": "crumpled",
+  "expect": "review: low trust on amounts",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Sri Lakshmi Electricals",
+   "supplier_gstin": "33APJPS7791A1ZO",
+   "invoice_no": "26-27/11",
+   "invoice_date": "16-11-2026",
+   "taxable": "62228.00",
+   "igst": "11201.04",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "73429.00"
+  }
+ },
+ {
+  "id": "P04",
+  "file": "invoices/img/P04.png",
+  "kind": "tax_invoice",
+  "scenario": "blurry",
+  "expect": "review: unreadable or low trust",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Mahavir Paper Mart",
+   "supplier_gstin": "27KDDPM6739L1ZR",
+   "invoice_no": "SBP00045",
+   "invoice_date": "12-11-2026",
+   "taxable": "62338.00",
+   "igst": "0.00",
+   "cgst": "5610.42",
+   "sgst": "5610.42",
+   "total": "73559.00"
+  }
+ },
+ {
+  "id": "P05",
+  "file": "invoices/img/P05.png",
+  "kind": "tax_invoice",
+  "scenario": "whatsapp",
+  "expect": "clean or review: small text in a screenshot",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Chauhan Tools Centre",
+   "supplier_gstin": "07WGWPC8580P1ZR",
+   "invoice_no": "96",
+   "invoice_date": "13-11-2026",
+   "taxable": "3931.00",
+   "igst": "707.58",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "4639.00"
+  }
+ },
+ {
+  "id": "P06",
+  "file": "invoices/img/P06.png",
+  "kind": "handwritten_cash_memo",
+  "scenario": "carbon",
+  "expect": "review: handwriting is a stated limit",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Royal Colour Chemicals",
+   "supplier_gstin": "24JNKPR6837B1ZN",
+   "invoice_no": "SI/26/92",
+   "invoice_date": "06-11-2026",
+   "taxable": "403055.00",
+   "igst": "72549.90",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "475605.00"
+  }
+ },
+ {
+  "id": "P07",
+  "file": "invoices/img/P07.png",
+  "kind": "thermal_receipt",
+  "scenario": "thermal",
+  "expect": "review likely: faded print",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Vijay Hardware Mart",
+   "supplier_gstin": "27AYZPV9869Y1ZW",
+   "invoice_no": "35",
+   "invoice_date": "21-11-2026",
+   "taxable": "11193.00",
+   "igst": "0.00",
+   "cgst": "1007.37",
+   "sgst": "1007.37",
+   "total": "13208.00"
+  }
+ },
+ {
+  "id": "P08",
+  "file": "invoices/img/P08.png",
+  "kind": "page1_of_2",
+  "scenario": "desk",
+  "expect": "review: totals are on page 2",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Sagar Lubricants & Oils",
+   "supplier_gstin": "29LKDPS5865P1ZS",
+   "invoice_no": "INV-30",
+   "invoice_date": "15-11-2026",
+   "taxable": "",
+   "igst": "",
+   "cgst": "",
+   "sgst": "",
+   "total": ""
+  }
+ },
+ {
+  "id": "P09",
+  "file": "invoices/img/P09.png",
+  "kind": "page2_of_2",
+  "scenario": "desk",
+  "expect": "review: no invoice lines, only totals",
+  "in_2b": false,
+  "fields": {
+   "supplier_name": "Sagar Lubricants & Oils",
+   "supplier_gstin": "",
+   "invoice_no": "INV-30",
+   "invoice_date": "",
+   "taxable": "456477.00",
+   "igst": "82165.86",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "538643.00"
+  }
+ },
+ {
+  "id": "P10",
+  "file": "invoices/img/P10.png",
+  "kind": "e_invoice_qr",
+  "scenario": "desk",
+  "expect": "clean",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Pushpa Safety Equipments",
+   "supplier_gstin": "27UBDPP3656W1Z2",
+   "invoice_no": "DDB/26-27/0023",
+   "invoice_date": "22-11-2026",
+   "taxable": "128666.00",
+   "igst": "0.00",
+   "cgst": "11579.94",
+   "sgst": "11579.94",
+   "total": "151826.00"
+  }
+ },
+ {
+  "id": "P11",
+  "file": "invoices/img/P11.png",
+  "kind": "igst_interstate",
+  "scenario": "desk",
+  "expect": "clean",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Hindustan Wire Rope Co.",
+   "supplier_gstin": "19TMWPH5951A1Z9",
+   "invoice_no": "26-27/59",
+   "invoice_date": "24-11-2026",
+   "taxable": "13150.00",
+   "igst": "2367.00",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "15517.00"
+  }
+ },
+ {
+  "id": "P12",
+  "file": "invoices/img/P12.png",
+  "kind": "multi_rate",
+  "scenario": "desk",
+  "expect": "clean",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Shiv Shakti Plastic Works",
+   "supplier_gstin": "27NNHPS7897Y1ZQ",
+   "invoice_no": "HEF00079",
+   "invoice_date": "05-11-2026",
+   "taxable": "7654.00",
+   "igst": "0.00",
+   "cgst": "501.66",
+   "sgst": "501.66",
+   "total": "8657.00"
+  }
+ },
+ {
+  "id": "P13",
+  "file": "invoices/img/P13.png",
+  "kind": "tax_invoice",
+  "scenario": "stamp",
+  "expect": "review: stamp over the number",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "National Pipe Fittings",
+   "supplier_gstin": "36AAJPN9866S1ZD",
+   "invoice_no": "SI/26/21",
+   "invoice_date": "06-11-2026",
+   "taxable": "12394.00",
+   "igst": "2230.92",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "14625.00"
+  }
+ },
+ {
+  "id": "P14",
+  "file": "invoices/img/P14.png",
+  "kind": "tax_invoice",
+  "scenario": "cropped",
+  "expect": "review: totals cut off",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Balaji Bolt & Nut Stores",
+   "supplier_gstin": "27PFDPB1990M1ZW",
+   "invoice_no": "INV-54",
+   "invoice_date": "23-11-2026",
+   "taxable": "",
+   "igst": "",
+   "cgst": "",
+   "sgst": "",
+   "total": ""
+  }
+ },
+ {
+  "id": "P15",
+  "file": "invoices/img/P15.png",
+  "kind": "gujarati_bilingual",
+  "scenario": "desk",
+  "expect": "clean or review: Gujarati header",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Gujarat Packwell Industries",
+   "supplier_gstin": "24JVCPG5768L1Z1",
+   "invoice_no": "FKK/26-27/0015",
+   "invoice_date": "14-11-2026",
+   "taxable": "3542.00",
+   "igst": "637.56",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "4180.00"
+  }
+ },
+ {
+  "id": "P16",
+  "file": "invoices/img/P16.png",
+  "kind": "bill_of_supply",
+  "scenario": "desk",
+  "expect": "review: no GSTIN, no tax",
+  "in_2b": false,
+  "fields": {
+   "supplier_name": "Sri Lakshmi Electricals",
+   "supplier_gstin": "",
+   "invoice_no": "26-27/19",
+   "invoice_date": "04-11-2026",
+   "taxable": "40584.00",
+   "igst": "0.00",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "40584.00"
+  }
+ },
+ {
+  "id": "P17",
+  "file": "invoices/img/P17.png",
+  "kind": "credit_note",
+  "scenario": "desk",
+  "expect": "review: credit note not netted (OI-009)",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Mahavir Paper Mart",
+   "supplier_gstin": "27KDDPM6739L1ZR",
+   "invoice_no": "CN/21",
+   "invoice_date": "22-11-2026",
+   "taxable": "267407.00",
+   "igst": "0.00",
+   "cgst": "24066.63",
+   "sgst": "24066.63",
+   "total": "315540.00"
+  }
+ },
+ {
+  "id": "P18",
+  "file": "invoices/img/P18.png",
+  "kind": "upi_screenshot",
+  "scenario": "desk",
+  "expect": "not an invoice: all fields null",
+  "in_2b": false,
+  "fields": null
+ },
+ {
+  "id": "P19",
+  "file": "invoices/img/P19.png",
+  "kind": "delivery_challan",
+  "scenario": "desk",
+  "expect": "not a tax invoice: no prices",
+  "in_2b": false,
+  "fields": null
+ },
+ {
+  "id": "P20",
+  "file": "invoices/img/P20.png",
+  "kind": "proforma_invoice",
+  "scenario": "desk",
+  "expect": "limit: app has no document-type check, a person must reject it",
+  "in_2b": false,
+  "fields": {
+   "supplier_name": "Sagar Lubricants & Oils",
+   "supplier_gstin": "29LKDPS5865P1ZS",
+   "invoice_no": "INV-40",
+   "invoice_date": "23-11-2026",
+   "taxable": "224175.00",
+   "igst": "40351.50",
+   "cgst": "0.00",
+   "sgst": "0.00",
+   "total": "264527.00"
+  }
+ },
+ {
+  "id": "P21",
+  "file": "invoices/img/P21.png",
+  "kind": "already_booked_invoice",
+  "scenario": "desk",
+  "expect": "duplicate of a book row already loaded from the register",
+  "in_2b": true,
+  "fields": {
+   "supplier_name": "Kaveri Cargo Movers",
+   "supplier_gstin": "27ZCUPK7539B1ZK",
+   "invoice_no": "26-27/282",
+   "invoice_date": "03-11-2026",
+   "taxable": "66377.00",
+   "igst": "0.00",
+   "cgst": "5973.93",
+   "sgst": "5973.93",
+   "total": "78324.86"
+  },
+  "already_booked": "T001"
+ },
+ {
+  "id": "P22",
+  "file": "invoices/img/P22.png",
+  "resend": "P02",
+  "expect": "409 already loaded (same sha256)"
+ }
+]

@@ -1,0 +1,4065 @@
+{
+ "buyer_gstin": "27DLTCK9385X1ZY",
+ "period": "2026-11",
+ "files": {
+  "1_tally_purchase_register.csv": {
+   "map": {
+    "Date": "invoice_date",
+    "Particulars": "supplier_name",
+    "Voucher No.": "narration",
+    "Supplier Inv. No.": "invoice_no",
+    "GSTIN/UIN": "supplier_gstin",
+    "Gross Total": "total",
+    "Taxable Value": "taxable",
+    "Input CGST": "cgst",
+    "Input SGST": "sgst",
+    "Input IGST": "igst",
+    "Ledger": "ledger"
+   },
+   "rows": [
+    {
+     "inv": "T063",
+     "cases": [
+      "val_pct"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC00219"
+    },
+    {
+     "inv": "T123",
+     "cases": [
+      "date_swap"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/253"
+    },
+    {
+     "inv": "T145",
+     "cases": [
+      "multi_rate"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-260"
+    },
+    {
+     "inv": "T154",
+     "cases": [
+      "credit_note"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "CN/145"
+    },
+    {
+     "inv": "T074",
+     "cases": [
+      "inv_leading_zeros"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/0034"
+    },
+    {
+     "inv": "T076",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0124"
+    },
+    {
+     "inv": "T126",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-257"
+    },
+    {
+     "inv": "T191",
+     "cases": [
+      "import_boe"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "BOE/8166230"
+    },
+    {
+     "inv": "T018",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/249"
+    },
+    {
+     "inv": "T061",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36BEXPS8507T1ZZ",
+     "book_no": "TNG00135"
+    },
+    {
+     "inv": "T104",
+     "cases": [
+      "date_swap"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "278"
+    },
+    {
+     "inv": "T107",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/300"
+    },
+    {
+     "inv": "T045",
+     "cases": [
+      "gstin_checksum"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "03NADPK7379C1ZJ"
+     },
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/28"
+    },
+    {
+     "inv": "T013",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "268"
+    },
+    {
+     "inv": "T103",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0168"
+    },
+    {
+     "inv": "T175",
+     "cases": [
+      "only_books_ghost"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/307"
+    },
+    {
+     "inv": "T042",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/75"
+    },
+    {
+     "inv": "T019",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/141"
+    },
+    {
+     "inv": "T067",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0112"
+    },
+    {
+     "inv": "T192",
+     "cases": [
+      "import_boe"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "BOE 4411296"
+    },
+    {
+     "inv": "T057",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/294"
+    },
+    {
+     "inv": "T118",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36BEXPS8507T1ZZ",
+     "book_no": "TNG00137"
+    },
+    {
+     "inv": "T131",
+     "cases": [
+      "amt_slash_dash"
+     ],
+     "junk": false,
+     "fix": {
+      "taxable": "3402.50"
+     },
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0117"
+    },
+    {
+     "inv": "T137",
+     "cases": [
+      "inv_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26 27 152"
+    },
+    {
+     "inv": "T144",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0118"
+    },
+    {
+     "inv": "T004",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/16"
+    },
+    {
+     "inv": "T025",
+     "cases": [
+      "date_impossible"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "11-11-2026"
+     },
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/22"
+    },
+    {
+     "inv": "T040",
+     "cases": [
+      "amt_nil"
+     ],
+     "junk": false,
+     "fix": {
+      "igst": "0"
+     },
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "243"
+    },
+    {
+     "inv": "T119",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0141"
+    },
+    {
+     "inv": "T037",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/74"
+    },
+    {
+     "inv": "T047",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/31"
+    },
+    {
+     "inv": "T140",
+     "cases": [
+      "inv_partial"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "302"
+    },
+    {
+     "inv": "T169",
+     "cases": [
+      "only_books_composition"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27FLTPN8897R1Z7",
+     "book_no": "INV-145"
+    },
+    {
+     "inv": "T176",
+     "cases": [
+      "only_books_ghost"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "260"
+    },
+    {
+     "inv": "T021",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27CARFD9955C1ZW",
+     "book_no": "GHD/26-27/0026"
+    },
+    {
+     "inv": "T006",
+     "cases": [
+      "dup_exact",
+      "duplicate_copy"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24JPVFM8851T1ZV",
+     "book_no": "SI/26/70"
+    },
+    {
+     "inv": "T117",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/94"
+    },
+    {
+     "inv": "T160",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29EFYCP4047N1ZZ",
+     "book_no": "45"
+    },
+    {
+     "inv": "T135",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00203"
+    },
+    {
+     "inv": "T162",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29EFYCP4047N1ZZ",
+     "book_no": "46"
+    },
+    {
+     "inv": "T050",
+     "cases": [
+      "ledger_blocked"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "275"
+    },
+    {
+     "inv": "T044",
+     "cases": [
+      "ledger_blocked"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/290"
+    },
+    {
+     "inv": "T078",
+     "cases": [
+      "gstin_zwsp"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "09RZZFG9440J1ZM"
+     },
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/251"
+    },
+    {
+     "inv": "T070",
+     "cases": [
+      "inv_partial"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27CARFD9955C1ZW",
+     "book_no": "31"
+    },
+    {
+     "inv": "T077",
+     "cases": [
+      "inv_prefix_swap"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "GST/2026/306"
+    },
+    {
+     "inv": "T161",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RXGFZ8927Z1ZQ",
+     "book_no": "AEV00114"
+    },
+    {
+     "inv": "T108",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC00224"
+    },
+    {
+     "inv": "T113",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "221"
+    },
+    {
+     "inv": "T152",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "26-27/78"
+    },
+    {
+     "inv": "T023",
+     "cases": [
+      "inv_sep"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "INV-210"
+    },
+    {
+     "inv": "T153",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "LAN00197"
+    },
+    {
+     "inv": "T002",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/285"
+    },
+    {
+     "inv": "T091",
+     "cases": [
+      "val_round"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/149"
+    },
+    {
+     "inv": "T030",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "INV-3"
+    },
+    {
+     "inv": "T062",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00196"
+    },
+    {
+     "inv": "T082",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "218"
+    },
+    {
+     "inv": "T022",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/143"
+    },
+    {
+     "inv": "T058",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/80"
+    },
+    {
+     "inv": "T157",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29EFYCP4047N1ZZ",
+     "book_no": "42"
+    },
+    {
+     "inv": "T081",
+     "cases": [
+      "multi_rate"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "215"
+    },
+    {
+     "inv": "T121",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00202"
+    },
+    {
+     "inv": "T014",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "271"
+    },
+    {
+     "inv": "T027",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "236"
+    },
+    {
+     "inv": "T114",
+     "cases": [
+      "ledger_blocked"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0172"
+    },
+    {
+     "inv": null,
+     "cases": [],
+     "junk": true,
+     "fix": null,
+     "gstin": "",
+     "book_no": null
+    }
+   ]
+  },
+  "2_busy_style_register.xlsx": {
+   "map": {
+    "Bill Date": "invoice_date",
+    "Party Name": "supplier_name",
+    "GST No": "supplier_gstin",
+    "Bill No": "invoice_no",
+    "Basic Amt": "taxable",
+    "CGST": "cgst",
+    "SGST": "sgst",
+    "IGST": "igst",
+    "Net Amt": "total"
+   },
+   "rows": [
+    {
+     "inv": "T032",
+     "cases": [
+      "gstin_lower_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "238"
+    },
+    {
+     "inv": "T122",
+     "cases": [
+      "gstin_checksum"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "27RTSPB8114U1ZC"
+     },
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "251"
+    },
+    {
+     "inv": "T092",
+     "cases": [
+      "val_transpose"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/88"
+    },
+    {
+     "inv": "T068",
+     "cases": [
+      "ledger_blocked"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC00222"
+    },
+    {
+     "inv": "T086",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/35"
+    },
+    {
+     "inv": "T130",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/48"
+    },
+    {
+     "inv": "T003",
+     "cases": [
+      "gstin_lower_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0160"
+    },
+    {
+     "inv": "T029",
+     "cases": [
+      "amt_slash_dash"
+     ],
+     "junk": false,
+     "fix": {
+      "taxable": "60683.00"
+     },
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "237"
+    },
+    {
+     "inv": "T172",
+     "cases": [
+      "only_books_qrmp"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "33GHAPH2525R1Z6",
+     "book_no": "MRF/26-27/0016"
+    },
+    {
+     "inv": "T083",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "INV-8"
+    },
+    {
+     "inv": "T090",
+     "cases": [
+      "gstin_checksum"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "29TSLPS5975R1ZP"
+     },
+     "gstin": "29TSLPS5975R1ZP",
+     "book_no": "INV-247"
+    },
+    {
+     "inv": "T127",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/45"
+    },
+    {
+     "inv": "T143",
+     "cases": [
+      "date_swap"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36BEXPS8507T1ZZ",
+     "book_no": "TNG00139"
+    },
+    {
+     "inv": "T167",
+     "cases": [
+      "only_books_cancelled"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24KFMPA3862J1Z6",
+     "book_no": "SI/26/155"
+    },
+    {
+     "inv": "T171",
+     "cases": [
+      "only_books_qrmp"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36FMUFS9820G1ZR",
+     "book_no": "26-27/298"
+    },
+    {
+     "inv": "T173",
+     "cases": [
+      "only_books_qrmp"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36FMUFS9820G1ZR",
+     "book_no": "26-27/299"
+    },
+    {
+     "inv": "T116",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0138"
+    },
+    {
+     "inv": "T015",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/248"
+    },
+    {
+     "inv": "T095",
+     "cases": [
+      "inv_trailing_space"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/37 "
+    },
+    {
+     "inv": "T174",
+     "cases": [
+      "only_books_ghost"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0121"
+    },
+    {
+     "inv": "T066",
+     "cases": [
+      "ledger_mixed"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/85"
+    },
+    {
+     "inv": "T125",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "253"
+    },
+    {
+     "inv": null,
+     "cases": [],
+     "junk": true,
+     "fix": null,
+     "gstin": "",
+     "book_no": null
+    },
+    {
+     "inv": "T007",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24JPVFM8851T1ZV",
+     "book_no": "SI/26/71"
+    },
+    {
+     "inv": "T024",
+     "cases": [
+      "total_typo"
+     ],
+     "junk": false,
+     "fix": {
+      "total": "26814.90"
+     },
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00194"
+    },
+    {
+     "inv": "T020",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC00216"
+    },
+    {
+     "inv": "T028",
+     "cases": [
+      "inv_fy_dropped"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "144"
+    },
+    {
+     "inv": "T149",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/305"
+    },
+    {
+     "inv": "T158",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29EFYCP4047N1ZZ",
+     "book_no": "43"
+    },
+    {
+     "inv": "T102",
+     "cases": [
+      "inv_sep"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI-26-40"
+    },
+    {
+     "inv": "T101",
+     "cases": [
+      "gstin_missing"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "36DXZPK8484Y1ZE"
+     },
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0167"
+    },
+    {
+     "inv": "T060",
+     "cases": [
+      "amt_dash_for_zero"
+     ],
+     "junk": false,
+     "fix": {
+      "igst": "0"
+     },
+     "gstin": "27JMMCJ7166T1ZF",
+     "book_no": "26-27/288"
+    },
+    {
+     "inv": "T069",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0115"
+    },
+    {
+     "inv": "T016",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00190"
+    },
+    {
+     "inv": "T017",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00192"
+    },
+    {
+     "inv": "T098",
+     "cases": [
+      "amt_nil"
+     ],
+     "junk": false,
+     "fix": {
+      "cgst": "0"
+     },
+     "gstin": "08XJSPS7064D1Z1",
+     "book_no": "INV-236"
+    },
+    {
+     "inv": "T084",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "29TSLPS5975R1ZP",
+     "book_no": "INV-246"
+    },
+    {
+     "inv": "T008",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00188"
+    },
+    {
+     "inv": "T079",
+     "cases": [
+      "gstin_o_for_0"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "27CARFD9955C1ZW"
+     },
+     "gstin": "27CARFD9955C1ZW",
+     "book_no": "GHD/26-27/0033"
+    },
+    {
+     "inv": "T093",
+     "cases": [
+      "amt_slash_dash"
+     ],
+     "junk": false,
+     "fix": {
+      "taxable": "59164.00"
+     },
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00200"
+    },
+    {
+     "inv": "T099",
+     "cases": [
+      "val_round"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "277"
+    },
+    {
+     "inv": "T138",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0174"
+    },
+    {
+     "inv": "T139",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "223"
+    },
+    {
+     "inv": "T054",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/78"
+    },
+    {
+     "inv": "T059",
+     "cases": [
+      "total_typo"
+     ],
+     "junk": false,
+     "fix": {
+      "total": "27046.78"
+     },
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/82"
+    },
+    {
+     "inv": null,
+     "cases": [],
+     "junk": true,
+     "fix": null,
+     "gstin": "",
+     "book_no": null
+    },
+    {
+     "inv": "T141",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27JMMCJ7166T1ZF",
+     "book_no": "26-27/298"
+    },
+    {
+     "inv": "T036",
+     "cases": [
+      "dup_exact"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/145"
+    },
+    {
+     "inv": "T105",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0133"
+    },
+    {
+     "inv": "T142",
+     "cases": [
+      "val_pct"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/154"
+    },
+    {
+     "inv": "T087",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27KKRPO3308X1ZP",
+     "book_no": "LAN00197"
+    },
+    {
+     "inv": "T159",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29EFYCP4047N1ZZ",
+     "book_no": "44"
+    },
+    {
+     "inv": "T155",
+     "cases": [
+      "credit_note"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "CN/148"
+    },
+    {
+     "inv": "T156",
+     "cases": [
+      "credit_note"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "CN/149"
+    },
+    {
+     "inv": "T164",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RXGFZ8927Z1ZQ",
+     "book_no": "AEV00120"
+    },
+    {
+     "inv": "T005",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/73"
+    },
+    {
+     "inv": "T011",
+     "cases": [
+      "total_typo"
+     ],
+     "junk": false,
+     "fix": {
+      "total": "13016.88"
+     },
+     "gstin": "29TSLPS5975R1ZP",
+     "book_no": "INV-242"
+    },
+    {
+     "inv": "T046",
+     "cases": [
+      "gstin_o_for_0"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "24CDKFP2606R1ZM"
+     },
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "ATM/26-27/0110"
+    },
+    {
+     "inv": "T166",
+     "cases": [
+      "only_books_cancelled"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24KFMPA3862J1Z6",
+     "book_no": "SI/26/152"
+    },
+    {
+     "inv": "T039",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0121"
+    },
+    {
+     "inv": "T096",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/151"
+    },
+    {
+     "inv": "T128",
+     "cases": [
+      "inv_nbsp"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "INV 222"
+    },
+    {
+     "inv": "T129",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27JMMCJ7166T1ZF",
+     "book_no": "26-27/295"
+    },
+    {
+     "inv": null,
+     "cases": [],
+     "junk": true,
+     "fix": null,
+     "gstin": "",
+     "book_no": null
+    }
+   ]
+  },
+  "3_zoho_style_bills.json": {
+   "map": {
+    "Bill Date": "invoice_date",
+    "Bill#": "invoice_no",
+    "Vendor Name": "supplier_name",
+    "GST Identification Number (GSTIN)": "supplier_gstin",
+    "Sub Total": "taxable",
+    "CGST": "cgst",
+    "SGST": "sgst",
+    "IGST": "igst",
+    "Total": "total",
+    "Account": "ledger"
+   },
+   "rows": [
+    {
+     "inv": "T031",
+     "cases": [
+      "val_wrong_head"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/25"
+    },
+    {
+     "inv": "T038",
+     "cases": [
+      "dup_variant"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-253"
+    },
+    {
+     "inv": "T187",
+     "cases": [
+      "bulk_journal"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36BEXPS8507T1ZZ",
+     "book_no": "JV/114"
+    },
+    {
+     "inv": "T001",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/282"
+    },
+    {
+     "inv": "T056",
+     "cases": [
+      "ledger_mixed"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/292"
+    },
+    {
+     "inv": "T134",
+     "cases": [
+      "inv_fy_dropped"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/0143"
+    },
+    {
+     "inv": "T072",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "08XJSPS7064D1Z1",
+     "book_no": "INV-233"
+    },
+    {
+     "inv": "T112",
+     "cases": [
+      "inv_case"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "si/26/43"
+    },
+    {
+     "inv": "T080",
+     "cases": [
+      "amt_dash_for_zero"
+     ],
+     "junk": false,
+     "fix": {
+      "igst": "0"
+     },
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "245"
+    },
+    {
+     "inv": "T097",
+     "cases": [
+      "inv_trailing_space"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0128 "
+    },
+    {
+     "inv": "T106",
+     "cases": [
+      "dup_variant"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0170"
+    },
+    {
+     "inv": "T115",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0135"
+    },
+    {
+     "inv": "T151",
+     "cases": [
+      "same_no_other_supplier"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24CDKFP2606R1ZM",
+     "book_no": "RMS/26-27/0135"
+    },
+    {
+     "inv": "T168",
+     "cases": [
+      "only_books_composition"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27FLTPN8897R1Z7",
+     "book_no": "INV-142"
+    },
+    {
+     "inv": "T100",
+     "cases": [
+      "dup_exact"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0131"
+    },
+    {
+     "inv": "T010",
+     "cases": [
+      "gstin_lower_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "207"
+    },
+    {
+     "inv": "T165",
+     "cases": [
+      "only_books_cancelled"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24KFMPA3862J1Z6",
+     "book_no": "SI/26/149"
+    },
+    {
+     "inv": "T148",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC00229"
+    },
+    {
+     "inv": "T051",
+     "cases": [
+      "gstin_missing"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "27DHWPS7891V1ZA"
+     },
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "INV-6"
+    },
+    {
+     "inv": "T065",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27JMMCJ7166T1ZF",
+     "book_no": "26-27/291"
+    },
+    {
+     "inv": "T071",
+     "cases": [
+      "date_text"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "19-11-2026"
+     },
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/250"
+    },
+    {
+     "inv": "T085",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0127"
+    },
+    {
+     "inv": "T089",
+     "cases": [
+      "multi_rate"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "INV-10"
+    },
+    {
+     "inv": "T012",
+     "cases": [
+      "date_impossible"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "21-11-2026"
+     },
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-250"
+    },
+    {
+     "inv": "T036",
+     "cases": [
+      "dup_exact",
+      "duplicate_copy"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/145"
+    },
+    {
+     "inv": "T033",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "29TSLPS5975R1ZP",
+     "book_no": "INV-244"
+    },
+    {
+     "inv": "T111",
+     "cases": [
+      "inv_leading_zeros"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27HSVPM3149W1Z5",
+     "book_no": "VLC0000226"
+    },
+    {
+     "inv": "T147",
+     "cases": [
+      "inv_prefix_swap"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "GST/2026/257"
+    },
+    {
+     "inv": "T026",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/288"
+    },
+    {
+     "inv": "T009",
+     "cases": [
+      "ledger_blocked"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "03NADPK7379C1ZJ",
+     "book_no": "SI/26/19"
+    },
+    {
+     "inv": "T094",
+     "cases": [
+      "val_wrong_head"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "246"
+    },
+    {
+     "inv": "T133",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36BEXPS8507T1ZZ",
+     "book_no": "TNG00138"
+    },
+    {
+     "inv": "T163",
+     "cases": [
+      "only_books_late_filer"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RXGFZ8927Z1ZQ",
+     "book_no": "AEV00117"
+    },
+    {
+     "inv": "T170",
+     "cases": [
+      "only_books_qrmp"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36FMUFS9820G1ZR",
+     "book_no": "26-27/295"
+    },
+    {
+     "inv": "T041",
+     "cases": [
+      "val_transpose"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "24FEVCT6013T1Z3",
+     "book_no": "274"
+    },
+    {
+     "inv": "T053",
+     "cases": [
+      "amt_dash_for_zero"
+     ],
+     "junk": false,
+     "fix": {
+      "igst": "0"
+     },
+     "gstin": "27CARFD9955C1ZW",
+     "book_no": "GHD/26-27/0028"
+    },
+    {
+     "inv": "T109",
+     "cases": [
+      "inv_case"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/90a"
+    },
+    {
+     "inv": "T110",
+     "cases": [
+      "date_future"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "29-11-2026"
+     },
+     "gstin": "19JYXFE6853E1Z7",
+     "book_no": "26-27/92"
+    },
+    {
+     "inv": "T075",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/295"
+    }
+   ]
+  },
+  "4_owner_typed_notebook.csv": {
+   "map": {
+    "Party": "supplier_name",
+    "GST": "supplier_gstin",
+    "Bill": "invoice_no",
+    "Dt": "invoice_date",
+    "Amt before GST": "taxable",
+    "GST Amt": "igst",
+    "Total": "total"
+   },
+   "rows": [
+    {
+     "inv": "T038",
+     "cases": [
+      "dup_variant",
+      "duplicate_copy"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "inv-253"
+    },
+    {
+     "inv": "T088",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27JMMCJ7166T1ZF",
+     "book_no": "26-27/292"
+    },
+    {
+     "inv": "T132",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "08XJSPS7064D1Z1",
+     "book_no": "INV-239"
+    },
+    {
+     "inv": "T073",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "07XTZCR8846N1ZB",
+     "book_no": "26-27/147"
+    },
+    {
+     "inv": "T064",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "08XJSPS7064D1Z1",
+     "book_no": "INV-232"
+    },
+    {
+     "inv": "T146",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "254"
+    },
+    {
+     "inv": "T106",
+     "cases": [
+      "dup_variant",
+      "duplicate_copy"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "tkp/26-27/0170"
+    },
+    {
+     "inv": "T189",
+     "cases": [
+      "rcm_unregistered"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "",
+     "book_no": "KED00138"
+    },
+    {
+     "inv": "T035",
+     "cases": [
+      "date_old"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "12-11-2026"
+     },
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "240"
+    },
+    {
+     "inv": "T049",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP/26-27/0163"
+    },
+    {
+     "inv": "T100",
+     "cases": [
+      "dup_exact",
+      "duplicate_copy"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0131"
+    },
+    {
+     "inv": "T006",
+     "cases": [
+      "dup_exact"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "14-11-2026"
+     },
+     "gstin": "24JPVFM8851T1ZV",
+     "book_no": "SI/26/70"
+    },
+    {
+     "inv": "T034",
+     "cases": [
+      "gstin_missing"
+     ],
+     "junk": false,
+     "fix": {
+      "supplier_gstin": "27DHWPS7891V1ZA"
+     },
+     "gstin": "27DHWPS7891V1ZA",
+     "book_no": "INV-5"
+    },
+    {
+     "inv": "T150",
+     "cases": [],
+     "junk": false,
+     "fix": {
+      "invoice_date": "14-11-2026"
+     },
+     "gstin": "27ZCUPK7539B1ZK",
+     "book_no": "26-27/306"
+    },
+    {
+     "inv": "T190",
+     "cases": [
+      "rcm_unregistered"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "",
+     "book_no": "KED00140"
+    },
+    {
+     "inv": "T052",
+     "cases": [
+      "inv_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "36DXZPK8484Y1ZE",
+     "book_no": "TKP 26 27 0166"
+    },
+    {
+     "inv": "T048",
+     "cases": [],
+     "junk": false,
+     "fix": {
+      "invoice_date": "21-11-2026"
+     },
+     "gstin": "33PCNPL9166D1Z0",
+     "book_no": "212"
+    },
+    {
+     "inv": "T120",
+     "cases": [
+      "val_pct"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "27RTSPB8114U1ZC",
+     "book_no": "248"
+    },
+    {
+     "inv": "T136",
+     "cases": [
+      "gstin_lower_spaces"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "09RZZFG9440J1ZM",
+     "book_no": "SI/26/256"
+    },
+    {
+     "inv": "T188",
+     "cases": [
+      "rcm_unregistered"
+     ],
+     "junk": false,
+     "fix": null,
+     "gstin": "",
+     "book_no": "KED00137"
+    },
+    {
+     "inv": "T043",
+     "cases": [
+      "date_text"
+     ],
+     "junk": false,
+     "fix": {
+      "invoice_date": "25-11-2026"
+     },
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-255"
+    },
+    {
+     "inv": "T055",
+     "cases": [],
+     "junk": false,
+     "fix": {
+      "invoice_date": "25-11-2026"
+     },
+     "gstin": "29ZTYFA2680Z1Z3",
+     "book_no": "INV-256"
+    },
+    {
+     "inv": "T124",
+     "cases": [],
+     "junk": false,
+     "fix": null,
+     "gstin": "27WFECA9513G1ZU",
+     "book_no": "RMS/26-27/0142"
+    }
+   ]
+  }
+ },
+ "invoices": {
+  "T001": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/282",
+   "portal_no": "26-27/282",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T002": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/285",
+   "portal_no": "26-27/285",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T003": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0160",
+   "portal_no": "TKP/26-27/0160",
+   "cases": [
+    "gstin_lower_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T004": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/16",
+   "portal_no": "SI/26/16",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T005": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/73",
+   "portal_no": "26-27/73",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T006": {
+   "gstin": "24JPVFM8851T1ZV",
+   "db_gstin": "24JPVFM8851T1ZV",
+   "book_no": "SI/26/70",
+   "portal_no": "SI/26/70",
+   "cases": [
+    "dup_exact"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T007": {
+   "gstin": "24JPVFM8851T1ZV",
+   "db_gstin": "24JPVFM8851T1ZV",
+   "book_no": "SI/26/71",
+   "portal_no": "SI/26/71",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T008": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00188",
+   "portal_no": "LAN00188",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T009": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/19",
+   "portal_no": "SI/26/19",
+   "cases": [
+    "ledger_blocked"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Club membership"
+  },
+  "T010": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "207",
+   "portal_no": "207",
+   "cases": [
+    "gstin_lower_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T011": {
+   "gstin": "29TSLPS5975R1ZP",
+   "db_gstin": "29TSLPS5975R1ZP",
+   "book_no": "INV-242",
+   "portal_no": "INV-242",
+   "cases": [
+    "total_typo"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T012": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-250",
+   "portal_no": "INV-250",
+   "cases": [
+    "date_impossible"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T013": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "268",
+   "portal_no": "268",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T014": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "271",
+   "portal_no": "271",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T015": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/248",
+   "portal_no": "SI/26/248",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T016": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00190",
+   "portal_no": "LAN00190",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T017": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00192",
+   "portal_no": "LAN00192",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T018": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/249",
+   "portal_no": "SI/26/249",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T019": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/141",
+   "portal_no": "26-27/141",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T020": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC00216",
+   "portal_no": "VLC00216",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T021": {
+   "gstin": "27CARFD9955C1ZW",
+   "db_gstin": "27CARFD9955C1ZW",
+   "book_no": "GHD/26-27/0026",
+   "portal_no": "GHD/26-27/0026",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T022": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/143",
+   "portal_no": "26-27/143",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T023": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "INV-210",
+   "portal_no": "210",
+   "cases": [
+    "inv_sep"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T024": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00194",
+   "portal_no": "LAN00194",
+   "cases": [
+    "total_typo"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T025": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/22",
+   "portal_no": "SI/26/22",
+   "cases": [
+    "date_impossible"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T026": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/288",
+   "portal_no": "26-27/288",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T027": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "236",
+   "portal_no": "236",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T028": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "144",
+   "portal_no": "26-27/144",
+   "cases": [
+    "inv_fy_dropped"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T029": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "237",
+   "portal_no": "237",
+   "cases": [
+    "amt_slash_dash"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T030": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "27DHWPS7891V1ZA",
+   "book_no": "INV-3",
+   "portal_no": "INV-3",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T031": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/25",
+   "portal_no": "SI/26/25",
+   "cases": [
+    "val_wrong_head"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T032": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "238",
+   "portal_no": "238",
+   "cases": [
+    "gstin_lower_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T033": {
+   "gstin": "29TSLPS5975R1ZP",
+   "db_gstin": "29TSLPS5975R1ZP",
+   "book_no": "INV-244",
+   "portal_no": "INV-244",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T034": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "27DHWPS7891V1ZA",
+   "book_no": "INV-5",
+   "portal_no": "INV-5",
+   "cases": [
+    "gstin_missing"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T035": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "240",
+   "portal_no": "240",
+   "cases": [
+    "date_old"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T036": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/145",
+   "portal_no": "26-27/145",
+   "cases": [
+    "dup_exact"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T037": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/74",
+   "portal_no": "26-27/74",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T038": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-253",
+   "portal_no": "INV-253",
+   "cases": [
+    "dup_variant"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T039": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0121",
+   "portal_no": "RMS/26-27/0121",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T040": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "243",
+   "portal_no": "243",
+   "cases": [
+    "amt_nil"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T041": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "274",
+   "portal_no": "274",
+   "cases": [
+    "val_transpose"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T042": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/75",
+   "portal_no": "26-27/75",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T043": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-255",
+   "portal_no": "INV-255",
+   "cases": [
+    "date_text"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T044": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/290",
+   "portal_no": "26-27/290",
+   "cases": [
+    "ledger_blocked"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Staff food and beverages"
+  },
+  "T045": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/28",
+   "portal_no": "SI/26/28",
+   "cases": [
+    "gstin_checksum"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T046": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0110",
+   "portal_no": "ATM/26-27/0110",
+   "cases": [
+    "gstin_o_for_0"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T047": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/31",
+   "portal_no": "SI/26/31",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T048": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "212",
+   "portal_no": "212",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T049": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0163",
+   "portal_no": "TKP/26-27/0163",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T050": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "275",
+   "portal_no": "275",
+   "cases": [
+    "ledger_blocked"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Vehicle R&M"
+  },
+  "T051": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "27DHWPS7891V1ZA",
+   "book_no": "INV-6",
+   "portal_no": "INV-6",
+   "cases": [
+    "gstin_missing"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T052": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP 26 27 0166",
+   "portal_no": "TKP/26-27/0166",
+   "cases": [
+    "inv_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T053": {
+   "gstin": "27CARFD9955C1ZW",
+   "db_gstin": "27CARFD9955C1ZW",
+   "book_no": "GHD/26-27/0028",
+   "portal_no": "GHD/26-27/0028",
+   "cases": [
+    "amt_dash_for_zero"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T054": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/78",
+   "portal_no": "26-27/78",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T055": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-256",
+   "portal_no": "INV-256",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T056": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/292",
+   "portal_no": "26-27/292",
+   "cases": [
+    "ledger_mixed"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Common input services - mixed use"
+  },
+  "T057": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/294",
+   "portal_no": "26-27/294",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T058": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/80",
+   "portal_no": "26-27/80",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T059": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/82",
+   "portal_no": "26-27/82",
+   "cases": [
+    "total_typo"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T060": {
+   "gstin": "27JMMCJ7166T1ZF",
+   "db_gstin": "27JMMCJ7166T1ZF",
+   "book_no": "26-27/288",
+   "portal_no": "26-27/288",
+   "cases": [
+    "amt_dash_for_zero"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T061": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "36BEXPS8507T1ZZ",
+   "book_no": "TNG00135",
+   "portal_no": "TNG00135",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T062": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00196",
+   "portal_no": "LAN00196",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T063": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC00219",
+   "portal_no": "VLC00219",
+   "cases": [
+    "val_pct"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T064": {
+   "gstin": "08XJSPS7064D1Z1",
+   "db_gstin": "08XJSPS7064D1Z1",
+   "book_no": "INV-232",
+   "portal_no": "INV-232",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T065": {
+   "gstin": "27JMMCJ7166T1ZF",
+   "db_gstin": "27JMMCJ7166T1ZF",
+   "book_no": "26-27/291",
+   "portal_no": "26-27/291",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T066": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/85",
+   "portal_no": "26-27/85",
+   "cases": [
+    "ledger_mixed"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Common inputs (taxable and exempt use)"
+  },
+  "T067": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0112",
+   "portal_no": "ATM/26-27/0112",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T068": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC00222",
+   "portal_no": "VLC00222",
+   "cases": [
+    "ledger_blocked"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Canteen / staff welfare"
+  },
+  "T069": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0115",
+   "portal_no": "ATM/26-27/0115",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T070": {
+   "gstin": "27CARFD9955C1ZW",
+   "db_gstin": "27CARFD9955C1ZW",
+   "book_no": "31",
+   "portal_no": "GHD/26-27/0031",
+   "cases": [
+    "inv_partial"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T071": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/250",
+   "portal_no": "SI/26/250",
+   "cases": [
+    "date_text"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T072": {
+   "gstin": "08XJSPS7064D1Z1",
+   "db_gstin": "08XJSPS7064D1Z1",
+   "book_no": "INV-233",
+   "portal_no": "INV-233",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T073": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/147",
+   "portal_no": "26-27/147",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T074": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/0034",
+   "portal_no": "SI/26/34",
+   "cases": [
+    "inv_leading_zeros"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T075": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/295",
+   "portal_no": "26-27/295",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T076": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0124",
+   "portal_no": "RMS/26-27/0124",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T077": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "GST/2026/306",
+   "portal_no": "26-27/298",
+   "cases": [
+    "inv_prefix_swap"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T078": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/251",
+   "portal_no": "SI/26/251",
+   "cases": [
+    "gstin_zwsp"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T079": {
+   "gstin": "27CARFD9955C1ZW",
+   "db_gstin": "27CARFD9955C1ZW",
+   "book_no": "GHD/26-27/0033",
+   "portal_no": "GHD/26-27/0033",
+   "cases": [
+    "gstin_o_for_0"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T080": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "245",
+   "portal_no": "245",
+   "cases": [
+    "amt_dash_for_zero"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T081": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "215",
+   "portal_no": "215",
+   "cases": [
+    "multi_rate"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T082": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "218",
+   "portal_no": "218",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T083": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "27DHWPS7891V1ZA",
+   "book_no": "INV-8",
+   "portal_no": "INV-8",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T084": {
+   "gstin": "29TSLPS5975R1ZP",
+   "db_gstin": "29TSLPS5975R1ZP",
+   "book_no": "INV-246",
+   "portal_no": "INV-246",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T085": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0127",
+   "portal_no": "RMS/26-27/0127",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T086": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/35",
+   "portal_no": "SI/26/35",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T087": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00197",
+   "portal_no": "LAN00197",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T088": {
+   "gstin": "27JMMCJ7166T1ZF",
+   "db_gstin": "27JMMCJ7166T1ZF",
+   "book_no": "26-27/292",
+   "portal_no": "26-27/292",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T089": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "27DHWPS7891V1ZA",
+   "book_no": "INV-10",
+   "portal_no": "INV-10",
+   "cases": [
+    "multi_rate"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T090": {
+   "gstin": "29TSLPS5975R1ZP",
+   "db_gstin": "29TSLPS5975R1ZP",
+   "book_no": "INV-247",
+   "portal_no": "INV-247",
+   "cases": [
+    "gstin_checksum"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T091": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/149",
+   "portal_no": "26-27/149",
+   "cases": [
+    "val_round"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T092": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/88",
+   "portal_no": "26-27/88",
+   "cases": [
+    "val_transpose"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T093": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00200",
+   "portal_no": "LAN00200",
+   "cases": [
+    "amt_slash_dash"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T094": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "246",
+   "portal_no": "246",
+   "cases": [
+    "val_wrong_head"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T095": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/37 ",
+   "portal_no": "SI/26/37",
+   "cases": [
+    "inv_trailing_space"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T096": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/151",
+   "portal_no": "26-27/151",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T097": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0128 ",
+   "portal_no": "RMS/26-27/0128",
+   "cases": [
+    "inv_trailing_space"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T098": {
+   "gstin": "08XJSPS7064D1Z1",
+   "db_gstin": "08XJSPS7064D1Z1",
+   "book_no": "INV-236",
+   "portal_no": "INV-236",
+   "cases": [
+    "amt_nil"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T099": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "277",
+   "portal_no": "277",
+   "cases": [
+    "val_round"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T100": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0131",
+   "portal_no": "RMS/26-27/0131",
+   "cases": [
+    "dup_exact"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T101": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0167",
+   "portal_no": "TKP/26-27/0167",
+   "cases": [
+    "gstin_missing"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T102": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI-26-40",
+   "portal_no": "SI/26/40",
+   "cases": [
+    "inv_sep"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T103": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0168",
+   "portal_no": "TKP/26-27/0168",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T104": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "24FEVCT6013T1Z3",
+   "book_no": "278",
+   "portal_no": "278",
+   "cases": [
+    "date_swap"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T105": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0133",
+   "portal_no": "RMS/26-27/0133",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T106": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0170",
+   "portal_no": "TKP/26-27/0170",
+   "cases": [
+    "dup_variant"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T107": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/300",
+   "portal_no": "26-27/300",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T108": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC00224",
+   "portal_no": "VLC00224",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T109": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/90a",
+   "portal_no": "26-27/90",
+   "cases": [
+    "inv_case"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T110": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/92",
+   "portal_no": "26-27/92",
+   "cases": [
+    "date_future"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T111": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC0000226",
+   "portal_no": "VLC00226",
+   "cases": [
+    "inv_leading_zeros"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T112": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "si/26/43",
+   "portal_no": "SI/26/43",
+   "cases": [
+    "inv_case"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T113": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "221",
+   "portal_no": "221",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T114": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0172",
+   "portal_no": "TKP/26-27/0172",
+   "cases": [
+    "ledger_blocked"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Motor vehicle repairs"
+  },
+  "T115": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0135",
+   "portal_no": "RMS/26-27/0135",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T116": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0138",
+   "portal_no": "RMS/26-27/0138",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T117": {
+   "gstin": "19JYXFE6853E1Z7",
+   "db_gstin": "19JYXFE6853E1Z7",
+   "book_no": "26-27/94",
+   "portal_no": "26-27/94",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T118": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "36BEXPS8507T1ZZ",
+   "book_no": "TNG00137",
+   "portal_no": "TNG00137",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T119": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0141",
+   "portal_no": "RMS/26-27/0141",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T120": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "248",
+   "portal_no": "248",
+   "cases": [
+    "val_pct"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T121": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00202",
+   "portal_no": "LAN00202",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T122": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "251",
+   "portal_no": "251",
+   "cases": [
+    "gstin_checksum"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T123": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/253",
+   "portal_no": "SI/26/253",
+   "cases": [
+    "date_swap"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T124": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/26-27/0142",
+   "portal_no": "RMS/26-27/0142",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T125": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "253",
+   "portal_no": "253",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T126": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-257",
+   "portal_no": "INV-257",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T127": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/45",
+   "portal_no": "SI/26/45",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T128": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "INV 222",
+   "portal_no": "222",
+   "cases": [
+    "inv_nbsp"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T129": {
+   "gstin": "27JMMCJ7166T1ZF",
+   "db_gstin": "27JMMCJ7166T1ZF",
+   "book_no": "26-27/295",
+   "portal_no": "26-27/295",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T130": {
+   "gstin": "03NADPK7379C1ZJ",
+   "db_gstin": "03NADPK7379C1ZJ",
+   "book_no": "SI/26/48",
+   "portal_no": "SI/26/48",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T131": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0117",
+   "portal_no": "ATM/26-27/0117",
+   "cases": [
+    "amt_slash_dash"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T132": {
+   "gstin": "08XJSPS7064D1Z1",
+   "db_gstin": "08XJSPS7064D1Z1",
+   "book_no": "INV-239",
+   "portal_no": "INV-239",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T133": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "36BEXPS8507T1ZZ",
+   "book_no": "TNG00138",
+   "portal_no": "TNG00138",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T134": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "RMS/0143",
+   "portal_no": "RMS/26-27/0143",
+   "cases": [
+    "inv_fy_dropped"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T135": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "27KKRPO3308X1ZP",
+   "book_no": "LAN00203",
+   "portal_no": "LAN00203",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T136": {
+   "gstin": "09RZZFG9440J1ZM",
+   "db_gstin": "09RZZFG9440J1ZM",
+   "book_no": "SI/26/256",
+   "portal_no": "SI/26/256",
+   "cases": [
+    "gstin_lower_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Printing and stationery"
+  },
+  "T137": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26 27 152",
+   "portal_no": "26-27/152",
+   "cases": [
+    "inv_spaces"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T138": {
+   "gstin": "36DXZPK8484Y1ZE",
+   "db_gstin": "36DXZPK8484Y1ZE",
+   "book_no": "TKP/26-27/0174",
+   "portal_no": "TKP/26-27/0174",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T139": {
+   "gstin": "33PCNPL9166D1Z0",
+   "db_gstin": "33PCNPL9166D1Z0",
+   "book_no": "223",
+   "portal_no": "223",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T140": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "302",
+   "portal_no": "26-27/302",
+   "cases": [
+    "inv_partial"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T141": {
+   "gstin": "27JMMCJ7166T1ZF",
+   "db_gstin": "27JMMCJ7166T1ZF",
+   "book_no": "26-27/298",
+   "portal_no": "26-27/298",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T142": {
+   "gstin": "07XTZCR8846N1ZB",
+   "db_gstin": "07XTZCR8846N1ZB",
+   "book_no": "26-27/154",
+   "portal_no": "26-27/154",
+   "cases": [
+    "val_pct"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T143": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "36BEXPS8507T1ZZ",
+   "book_no": "TNG00139",
+   "portal_no": "TNG00139",
+   "cases": [
+    "date_swap"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T144": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0118",
+   "portal_no": "ATM/26-27/0118",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T145": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "INV-260",
+   "portal_no": "INV-260",
+   "cases": [
+    "multi_rate"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T146": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "254",
+   "portal_no": "254",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T147": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "GST/2026/257",
+   "portal_no": "257",
+   "cases": [
+    "inv_prefix_swap"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Repairs and maintenance"
+  },
+  "T148": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "VLC00229",
+   "portal_no": "VLC00229",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T149": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/305",
+   "portal_no": "26-27/305",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T150": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/306",
+   "portal_no": "26-27/306",
+   "cases": [],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Freight inward"
+  },
+  "T151": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "RMS/26-27/0135",
+   "portal_no": "RMS/26-27/0135",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T152": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "27HSVPM3149W1Z5",
+   "book_no": "26-27/78",
+   "portal_no": "26-27/78",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T153": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "29ZTYFA2680Z1Z3",
+   "book_no": "LAN00197",
+   "portal_no": "LAN00197",
+   "cases": [
+    "same_no_other_supplier"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T154": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "CN/145",
+   "portal_no": "CN/145",
+   "cases": [
+    "credit_note"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T155": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "CN/148",
+   "portal_no": "CN/148",
+   "cases": [
+    "credit_note"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T156": {
+   "gstin": "27WFECA9513G1ZU",
+   "db_gstin": "27WFECA9513G1ZU",
+   "book_no": "CN/149",
+   "portal_no": "CN/149",
+   "cases": [
+    "credit_note"
+   ],
+   "in_books": true,
+   "in_portal": true,
+   "ledger": "Packing materials"
+  },
+  "T157": {
+   "gstin": "29EFYCP4047N1ZZ",
+   "db_gstin": "29EFYCP4047N1ZZ",
+   "book_no": "42",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T158": {
+   "gstin": "29EFYCP4047N1ZZ",
+   "db_gstin": "29EFYCP4047N1ZZ",
+   "book_no": "43",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T159": {
+   "gstin": "29EFYCP4047N1ZZ",
+   "db_gstin": "29EFYCP4047N1ZZ",
+   "book_no": "44",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T160": {
+   "gstin": "29EFYCP4047N1ZZ",
+   "db_gstin": "29EFYCP4047N1ZZ",
+   "book_no": "45",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T161": {
+   "gstin": "27RXGFZ8927Z1ZQ",
+   "db_gstin": "27RXGFZ8927Z1ZQ",
+   "book_no": "AEV00114",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T162": {
+   "gstin": "29EFYCP4047N1ZZ",
+   "db_gstin": "29EFYCP4047N1ZZ",
+   "book_no": "46",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T163": {
+   "gstin": "27RXGFZ8927Z1ZQ",
+   "db_gstin": "27RXGFZ8927Z1ZQ",
+   "book_no": "AEV00117",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T164": {
+   "gstin": "27RXGFZ8927Z1ZQ",
+   "db_gstin": "27RXGFZ8927Z1ZQ",
+   "book_no": "AEV00120",
+   "portal_no": null,
+   "cases": [
+    "only_books_late_filer"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T165": {
+   "gstin": "24KFMPA3862J1Z6",
+   "db_gstin": "24KFMPA3862J1Z6",
+   "book_no": "SI/26/149",
+   "portal_no": null,
+   "cases": [
+    "only_books_cancelled"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T166": {
+   "gstin": "24KFMPA3862J1Z6",
+   "db_gstin": "24KFMPA3862J1Z6",
+   "book_no": "SI/26/152",
+   "portal_no": null,
+   "cases": [
+    "only_books_cancelled"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T167": {
+   "gstin": "24KFMPA3862J1Z6",
+   "db_gstin": "24KFMPA3862J1Z6",
+   "book_no": "SI/26/155",
+   "portal_no": null,
+   "cases": [
+    "only_books_cancelled"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T168": {
+   "gstin": "27FLTPN8897R1Z7",
+   "db_gstin": "27FLTPN8897R1Z7",
+   "book_no": "INV-142",
+   "portal_no": null,
+   "cases": [
+    "only_books_composition"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Staff food and beverages"
+  },
+  "T169": {
+   "gstin": "27FLTPN8897R1Z7",
+   "db_gstin": "27FLTPN8897R1Z7",
+   "book_no": "INV-145",
+   "portal_no": null,
+   "cases": [
+    "only_books_composition"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Staff food and beverages"
+  },
+  "T170": {
+   "gstin": "36FMUFS9820G1ZR",
+   "db_gstin": "36FMUFS9820G1ZR",
+   "book_no": "26-27/295",
+   "portal_no": null,
+   "cases": [
+    "only_books_qrmp"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T171": {
+   "gstin": "36FMUFS9820G1ZR",
+   "db_gstin": "36FMUFS9820G1ZR",
+   "book_no": "26-27/298",
+   "portal_no": null,
+   "cases": [
+    "only_books_qrmp"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T172": {
+   "gstin": "33GHAPH2525R1Z6",
+   "db_gstin": "33GHAPH2525R1Z6",
+   "book_no": "MRF/26-27/0016",
+   "portal_no": null,
+   "cases": [
+    "only_books_qrmp"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T173": {
+   "gstin": "36FMUFS9820G1ZR",
+   "db_gstin": "36FMUFS9820G1ZR",
+   "book_no": "26-27/299",
+   "portal_no": null,
+   "cases": [
+    "only_books_qrmp"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T174": {
+   "gstin": "24CDKFP2606R1ZM",
+   "db_gstin": "24CDKFP2606R1ZM",
+   "book_no": "ATM/26-27/0121",
+   "portal_no": null,
+   "cases": [
+    "only_books_ghost"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T175": {
+   "gstin": "27ZCUPK7539B1ZK",
+   "db_gstin": "27ZCUPK7539B1ZK",
+   "book_no": "26-27/307",
+   "portal_no": null,
+   "cases": [
+    "only_books_ghost"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Freight inward"
+  },
+  "T176": {
+   "gstin": "27RTSPB8114U1ZC",
+   "db_gstin": "27RTSPB8114U1ZC",
+   "book_no": "260",
+   "portal_no": null,
+   "cases": [
+    "only_books_ghost"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Repairs and maintenance"
+  },
+  "T177": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "INV-266",
+   "cases": [
+    "only_portal_forgotten"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T178": {
+   "gstin": "29ZTYFA2680Z1Z3",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "INV-268",
+   "cases": [
+    "only_portal_forgotten"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T179": {
+   "gstin": "24FEVCT6013T1Z3",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "280",
+   "cases": [
+    "only_portal_forgotten"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T180": {
+   "gstin": "27KKRPO3308X1ZP",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "LAN00206",
+   "cases": [
+    "only_portal_forgotten"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T181": {
+   "gstin": "27HSVPM3149W1Z5",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "VLC00233",
+   "cases": [
+    "only_portal_forgotten"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Office supplies"
+  },
+  "T182": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "TNG00141",
+   "cases": [
+    "journal_part"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T183": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "TNG00143",
+   "cases": [
+    "journal_part"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T184": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "TNG00145",
+   "cases": [
+    "journal_part"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T185": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "TNG00148",
+   "cases": [
+    "journal_part"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T186": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "",
+   "book_no": null,
+   "portal_no": "TNG00151",
+   "cases": [
+    "journal_part"
+   ],
+   "in_books": false,
+   "in_portal": true,
+   "ledger": "Raw materials"
+  },
+  "T187": {
+   "gstin": "36BEXPS8507T1ZZ",
+   "db_gstin": "36BEXPS8507T1ZZ",
+   "book_no": "JV/114",
+   "portal_no": null,
+   "cases": [
+    "bulk_journal"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Raw materials"
+  },
+  "T188": {
+   "gstin": "",
+   "db_gstin": "",
+   "book_no": "KED00137",
+   "portal_no": null,
+   "cases": [
+    "rcm_unregistered"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Freight (GTA)"
+  },
+  "T189": {
+   "gstin": "",
+   "db_gstin": "",
+   "book_no": "KED00138",
+   "portal_no": null,
+   "cases": [
+    "rcm_unregistered"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Legal fees"
+  },
+  "T190": {
+   "gstin": "",
+   "db_gstin": "",
+   "book_no": "KED00140",
+   "portal_no": null,
+   "cases": [
+    "rcm_unregistered"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Freight (GTA)"
+  },
+  "T191": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "",
+   "book_no": "BOE/8166230",
+   "portal_no": null,
+   "cases": [
+    "import_boe"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Imported raw materials"
+  },
+  "T192": {
+   "gstin": "27DHWPS7891V1ZA",
+   "db_gstin": "",
+   "book_no": "BOE 4411296",
+   "portal_no": null,
+   "cases": [
+    "import_boe"
+   ],
+   "in_books": true,
+   "in_portal": false,
+   "ledger": "Imported raw materials"
+  }
+ },
+ "imports": [
+  {
+   "boe_no": "BOE/8166230",
+   "icegate_date": "2026-11-08",
+   "igst": "75470.58"
+  },
+  {
+   "boe_no": "BOE/4411296",
+   "icegate_date": "2026-11-11",
+   "igst": "46603.80"
+  },
+  {
+   "boe_no": "BOE/9999001",
+   "icegate_date": "2026-11-21",
+   "igst": "31250.00"
+  }
+ ]
+}

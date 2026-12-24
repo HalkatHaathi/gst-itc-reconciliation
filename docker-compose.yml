@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gst
+      POSTGRES_PASSWORD: gst-dev-only
+      POSTGRES_DB: gst
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gst"]
+      interval: 2s
+      retries: 30
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-dev-only-qdrant-key}
+    ports:
+      - "127.0.0.1:6340:6333"
+    volumes:
+      - qdrantdata:/qdrant/storage
+
+  backend:
+    build: ./backend
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-dev-only-qdrant-key}
+      DATABASE_URL: postgresql://gst:gst-dev-only@db:5432/gst
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env, see .env.example}
+      APP_AI_KEY: ${APP_AI_KEY:-}
+      APP_AI_MODEL: ${APP_AI_MODEL:-}
+      APP_AI_MODEL_STRONG: ${APP_AI_MODEL_STRONG:-}
+      APP_AI_BASE_URL: ${APP_AI_BASE_URL:-}
+      APP_AI_DAILY_CALLS: ${APP_AI_DAILY_CALLS:-50}
+      APP_AI_DAILY_CALLS_TOTAL: ${APP_AI_DAILY_CALLS_TOTAL:-500}
+    depends_on:
+      db: { condition: service_healthy }
+      qdrant: { condition: service_started }
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  dbdata:
+  qdrantdata:
