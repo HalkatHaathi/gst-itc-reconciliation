@@ -70,3 +70,7 @@ Keep `infra/bootstrap/terraform.tfstate` safe; it is not committed.
 - One AWS environment (production). A staging copy needs its own state key and resource names.
 - The deploy role has admin rights on the account. Use a dedicated AWS account.
 - A release briefly runs old and new copies side by side, so schema changes must stay additive.
+
+## Testing without AWS
+
+`terraform -chdir=infra/aws init -backend=false && terraform -chdir=infra/aws test` plans the whole stack against a fake AWS: no account, no cost. CI runs it. It catches wrong references and bad values, not IAM permissions, quotas or whether the services start.
