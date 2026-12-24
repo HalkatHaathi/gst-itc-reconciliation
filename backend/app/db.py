@@ -6,7 +6,7 @@ from psycopg.rows import dict_row
 DATABASE_URL = os.environ["DATABASE_URL"]
 
 # Demo seed only: used when SEED_DEMO=1 (tests, local demos). Real users are created with `python -m app.admin`.
-DEV_PASSWORD = "Navy@3121"
+DEV_PASSWORD = os.environ.get("DEMO_PASSWORD")
 
 SCHEMA = """
 create table if not exists tenant (id serial primary key, name text not null unique);
@@ -860,6 +860,8 @@ def init():
         conn.execute(SCHEMA)
         if fresh:  # months loaded before this was recorded
             conn.execute("insert into month_change select distinct tenant_id, period, received_by from intake_file where received_by is not null on conflict do nothing")
+        if os.environ.get("SEED_DEMO") == "1" and not DEV_PASSWORD:
+            raise RuntimeError("SEED_DEMO=1 needs DEMO_PASSWORD, the password for the demo logins")
         demo = SEED_TENANTS if os.environ.get("SEED_DEMO") == "1" else {}
         for seed, (name, (domain, invoices)) in enumerate(demo.items(), 1):
             conn.execute("insert into tenant (name) values (%s) on conflict do nothing", (name,))
@@ -878,6 +880,6 @@ def init():
                         "insert into app_user (tenant_id, email, role, password_hash) values (%s, %s, %s, %s)",
                         (tid, email, role, hash_password(DEV_PASSWORD)),
                     )
-                else:  # dev seed only: the constant above is the password, so editing it takes effect on the next start
+                else:  # dev seed only: a changed DEMO_PASSWORD takes effect on the next start
                     conn.execute("update app_user set password_hash = %s where email = %s", (hash_password(DEV_PASSWORD), email))
         seed_rules(conn)

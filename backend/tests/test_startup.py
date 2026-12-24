@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 
 import psycopg
+import pytest
 from psycopg.conninfo import make_conninfo
 
 from app import db
@@ -19,3 +20,10 @@ def test_copies_starting_together_on_an_empty_database(monkeypatch):
     finally:
         with psycopg.connect(admin, autocommit=True) as conn:
             conn.execute("drop database boot_test with (force)")
+
+
+def test_demo_logins_need_a_password_from_outside(monkeypatch):
+    monkeypatch.setenv("SEED_DEMO", "1")
+    monkeypatch.setattr(db, "DEV_PASSWORD", None)
+    with pytest.raises(RuntimeError, match="DEMO_PASSWORD"):
+        db.init()

@@ -1,7 +1,7 @@
 """Creates a fresh test company and loads the GSTR-2B file into it. The app has no 2B upload yet, so this goes straight to the database.
 
 Runs inside the backend container (see README):  python - <label> < load.py
-Company "Stress <label>", users executive/approver/ca@<label>.test with the dev password. A new label gives a clean company.
+Company "Stress <label>", users executive/approver/ca@<label>.test with the password in DEMO_PASSWORD. A new label gives a clean company.
 """
 import json
 import sys
@@ -11,6 +11,8 @@ from decimal import Decimal
 from app.auth import hash_password
 from app.db import DEV_PASSWORD, connect
 
+if not DEV_PASSWORD:
+    raise SystemExit("Set DEMO_PASSWORD, the password for the test logins")
 label = sys.argv[1] if len(sys.argv) > 1 else "run1"
 data = json.load(open("/tmp/gstr2b_112026.json"))["data"]
 d = lambda s: datetime.strptime(s, "%d-%m-%Y").date()

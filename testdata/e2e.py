@@ -8,6 +8,7 @@ Run load.py first (README). The "ideal" column is what a careful accountant woul
 import argparse
 import base64
 import json
+import os
 import re
 import urllib.request
 from collections import Counter, defaultdict
@@ -231,8 +232,10 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--api", default="http://localhost:8000")
     ap.add_argument("--photos", action="store_true")
-    ap.add_argument("--password", default="Navy@3121", help="the dev-only password from backend/app/db.py")
+    ap.add_argument("--password", default=os.environ.get("DEMO_PASSWORD"), help="the password load.py was run with; DEMO_PASSWORD if not given")
     a = ap.parse_args()
+    if not a.password:
+        ap.error("set DEMO_PASSWORD or pass --password")
     api = Api(a.api)
     s, r = api.call("POST", "/api/login", {"email": f"executive@{a.label}.test", "password": a.password})
     if s != 200:

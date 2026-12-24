@@ -1,6 +1,6 @@
 # Ten-minute demo
 
-Synthetic tenant "Demo A". Sign-ins: executive, approver and ca at a.test (dev password in `backend/app/db.py`). `backend/tests/test_demo.py` runs these same steps through the same endpoints with no manual fixes; the picture reader in the test is a stand-in. A real run needs the vision slot turned on in Settings.
+Synthetic tenant "Demo A". Sign-ins: executive, approver and ca at a.test (the password set in `DEMO_PASSWORD`). `backend/tests/test_demo.py` runs these same steps through the same endpoints with no manual fixes; the picture reader in the test is a stand-in. A real run needs the vision slot turned on in Settings.
 
 Say first (20 seconds): "Synthetic data. The tool recommends, a person decides, nothing is filed."
 

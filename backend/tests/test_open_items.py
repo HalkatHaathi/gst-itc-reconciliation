@@ -9,7 +9,7 @@ import pytest
 
 DOC = Path(__file__).resolve().parent.parent / "OPEN_ITEMS.md"
 FIELDS = ("Kind", "What", "Build on it", "Check")
-KINDS = {"Housekeeping", "Needs CA", "Needs owner", "Not run", "Not built", "Limit", "Assumption", "Decision"}
+KINDS = {"Housekeeping", "Needs CA", "Needs owner", "Not run", "Not built", "Limit", "Assumption", "Decision", "Done"}
 TICKETS_WITH_CAVEATS = {"all", "01", *(f"{n:02d}" for n in range(10, 25))}
 
 

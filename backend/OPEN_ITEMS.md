@@ -1,29 +1,29 @@
 # Open items register
 
-Every caveat, assumption, unrun check and unbuilt piece from tickets 1 to 24, so you can build on them later. Each item has a stable id.
-The test `tests/test_open_items.py` reads this file. Items with a **Probe** are checked automatically: the probe returns true while the limitation still holds, so when a probe fails the item is probably resolved, and you should update or remove the item here. Items without a probe are manual: follow **Check**.
+Every caveat, assumption, unrun check and unbuilt piece from the build, so you can build on them later. Each item has a stable id. Last reviewed against the code on 24 December 2026; measured figures were not recomputed then.
+The test `tests/test_open_items.py` reads this file. Items with a **Probe** are checked automatically: the probe returns true while the limitation still holds, so when a probe fails the item is probably resolved, and you should update it here or mark it Done and drop its probe. Items without a probe are manual: follow **Check**.
 
-Kinds: Housekeeping, Needs CA (a chartered accountant must confirm), Needs owner, Not run (never run for real), Not built, Limit (works but narrower than it sounds), Assumption (a design choice to confirm), Decision (needs your call).
+Kinds: Housekeeping, Needs CA (a chartered accountant must confirm), Needs owner, Not run (never run for real), Not built, Limit (works but narrower than it sounds), Assumption (a design choice to confirm), Decision (needs your call), Done (kept so ids stay stable; not shown as open).
 
 To add an item: copy a block, give it the next id, keep the six field names exactly.
 
 ### OI-001 · ticket all · Nothing is committed to git
-- **Kind:** Housekeeping
-- **What:** The repository is initialised on branch master with no commits. `.gitignore` already excludes `.env` and `.env.*`.
-- **Build on it:** Make a first commit (check `git status` shows no `.env` first), then push to a remote so CI can run.
-- **Check:** `git log --oneline` shows commits; `git ls-files | grep -c '^.env$'` prints 0.
+- **Kind:** Done
+- **What:** First commit made on 24 December 2026 on branch main and pushed to GitHub. No `.env` is tracked.
+- **Build on it:** Nothing left.
+- **Check:** `git ls-files | grep -c '^.env$'` prints 0.
 
-### OI-002 · ticket all · Rotate the OpenRouter key that was pasted in chat
+### OI-002 · ticket all · Revoke the OpenRouter key that was pasted in chat
 - **Kind:** Housekeeping
-- **What:** A real key was pasted into the conversation (stored only in the gitignored `.env`). Treat it as exposed.
-- **Build on it:** Create a new key at OpenRouter, put it in `.env` as `OPENROUTER_API_KEY`, revoke the old one.
-- **Check:** Old key is rejected by OpenRouter; `docker-compose up` still reaches Jev with the new one (run the System 1 eval endpoint).
+- **What:** A real key was pasted into a conversation and is still in the local `.env`. Nothing uses it any more: Jev was dropped (ADR 0006) and compose does not pass it to the app. It is not in git.
+- **Build on it:** Revoke the key at OpenRouter and delete the `OPENROUTER_API_KEY` line from `.env`. No replacement is needed.
+- **Check:** OpenRouter rejects the old key; `grep OPENROUTER .env` finds nothing.
 
-### OI-003 · ticket all · Dev defaults for secrets must be replaced before any deployment
+### OI-003 · ticket all · The old demo password is public, and compose has development defaults
 - **Kind:** Housekeeping
-- **What:** Dev login password (`DEV_PASSWORD` in `app/db.py`), and the dev Qdrant key (`dev-only-qdrant-key`) are development values. `SECRET_KEY` no longer has a default.
-- **Build on it:** Ticket 31 (runbook) must make deployment refuse to start on dev defaults and document rotation. Rotating `SECRET_KEY` makes saved model-slot keys unreadable, so slots need their keys re-entered.
-- **Check:** Start the stack with production settings and confirm it refuses dev defaults.
+- **What:** The GitHub repository is public, and the first demo login password stays in its git history. The code no longer holds one: demo accounts exist only with `SEED_DEMO=1` and take `DEMO_PASSWORD` from the environment. The app refuses to start without its own `SECRET_KEY`. Compose still falls back to a known Qdrant key and a fixed database password, both reachable from this machine only; the AWS setup generates its own.
+- **Build on it:** Never use the old password anywhere, and change it wherever it was, including test companies on this machine. Never set `SEED_DEMO` on a reachable server.
+- **Check:** No account anywhere still uses the old password.
 
 ### OI-004 · ticket all · Three law values are standard rules nobody qualified has checked; the rest have no value
 - **Kind:** Needs CA
@@ -34,45 +34,45 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-005 · ticket all · Rule value shapes are this project's encoding, not law
 - **Kind:** Needs CA
-- **What:** Shapes: deadline `{"month","day"}` read against the invoice's financial year (assumes April to March); threshold `{"rupees"}` and/or `{"percent"}`; ims_cutoff_day `{"day"}`; ims_credit_note_pending `{"may_stay_pending"}`; blocked list `{"categories": [labels]}`; rule_37_days `{"days"}`; rule_37a_cutoff `{"month","day"}`; rcm lists `{"ledgers": [labels]}`; capital_goods_months `{"months"}`; tax_split_by_state `{"same_state":"cgst_sgst","different_state":"igst"}`; isd_common_services_from (no shape validated yet).
+- **What:** Shapes: deadline `{"month","day"}` read against the invoice's financial year (assumes April to March); threshold `{"rupees"}` and/or `{"percent"}`; ims_cutoff_day `{"day"}`; ims_credit_note_pending `{"may_stay_pending"}`; blocked list `{"categories": [labels], "questions": {label: text}}`; rule_37_days `{"days"}`; notice_reply_days `{"days"}` or one number per notice type; rule_37a_cutoff `{"month","day"}`; rcm lists `{"ledgers": [labels]}`; capital_goods_months `{"months"}`; tax_split_by_state `{"same_state":"cgst_sgst","different_state":"igst"}`; isd_common_services_from (no shape validated yet).
 - **Build on it:** The CA confirms each shape when verifying, or the shape is revised in code and tests. The policy layer compares policy values against these same shapes (`policy/check.py`).
 - **Check:** Each shape has a unit test; a Verified row with a wrong shape must show 'not in a usable form', never a result.
 
-### OI-006 · ticket all · Never run against a real strong, small or vision model
+### OI-006 · ticket all · Second opinion, column mapping and the LLM-only baseline never ran on a real model
 - **Kind:** Not run
-- **What:** The tenant slots (12), second opinion and LLM-only baseline (13), small-model column mapping (23) and vision reading (24) were only tested with mock transports or stand-ins. The user declined running the second opinion against a real model ('Not now').
-- **Build on it:** With explicit approval and a key, run each once and record accuracy, cost and failure modes; add the results to the scorecard.
-- **Check:** Manual: real calls appear in `slot_call` with a real provider and base URL (test runs also write rows there, so look at the provider and model columns).
+- **What:** On 21 December 2026 Gemini read 21 bill pictures (OI-044) and wrote mismatch explanations (OI-026). The strong model has only passed its connection check. Second opinions (13), the LLM-only baseline (13), column mapping by model (23) and the fact check of reply drafts have never had a real answer. No shared key (`APP_AI_KEY`) is set, so a new company has no AI at all.
+- **Build on it:** Set `APP_AI_KEY` and `APP_AI_MODEL` with a paid quota (the free one ran out), run each once, and record accuracy, cost and failures.
+- **Check:** `slot_call` in the app database has successful rows for each purpose.
 
 ### OI-007 · ticket all · System 1 (Jev) is scored on only a few tasks
-- **Kind:** Not run
-- **What:** Jev was verified live for one 28-option form and the five-way category question (six real calls in the ticket 19 browser run). It has not been scored on the held-out and shifted sets, the cause classifier column on the scorecard says 'not run', and the reverse-charge question (21) has never been sent to it.
-- **Build on it:** Run the cause, category and reverse-charge questions through Jev on the held-out and shifted sets, recalibrate (`baseline/calibration.py`) and fill the scorecard column.
-- **Check:** `GET /api/scorecard` shows a System 1 column with numbers instead of 'not run'.
+- **Kind:** Done
+- **What:** Jev was scored on 176 cases, did worse than the local model (30% against 78% held-out, 18% against 30% shifted) and was dropped (ADR 0006). Its code is out of the app; a copy is in `.scratch/retired`.
+- **Build on it:** Nothing left.
+- **Check:** `git grep -i jev backend/app` finds nothing.
 
 ### OI-008 · ticket all · Synthetic data only; the demo database is one month
 - **Kind:** Limit
-- **What:** `world/load.py` loads one month (2026-11) for Demo A and B. The six-month worlds from `world/full.py` exist only in files and memory, so carry-forward, leakage ageing, payment ageing, imports, reverse charge, mixed use and branch rows are empty or labelled-synthetic in the demo.
-- **Build on it:** Load the full world into the database (new tables for payments, imports, bank lines, IMS list, supplier filings) so every page has real-looking rows.
-- **Check:** Open each worksheet page on the demo tenant and see non-empty, non-synthetic-button content.
+- **What:** With `SEED_DEMO=1`, `world/load.py` loads one month (2026-11) for Demo A and B. The six-month worlds from `world/full.py` exist only in files and memory, so carry-forward, leakage ageing, payment ageing, imports, reverse charge, mixed use and branch rows are empty or labelled synthetic in the demo.
+- **Build on it:** Load the full world into the database so every page has real-looking rows.
+- **Check:** Open each worksheet page on the demo tenant and see non-empty content without pressing a synthetic-data button.
 
-### OI-009 · ticket all · Credit notes are not netted anywhere
+### OI-009 · ticket all · Credit notes are netted in the claim, but not in the payment worksheet or the guard page
 - **Kind:** Limit
-- **What:** Credit notes in the books are not netted in the guard (14), the payment worksheet (20), and are read as ordinary rows in file intake (23).
-- **Build on it:** Decide the netting rule with a CA, then apply it in guard, payment ageing and intake.
-- **Check:** A test with a credit note shows the net effect in each place.
+- **What:** Credit notes now come off the safe-to-claim figure, the Excel file and the signed figure, once each (ADR 0008), and file and photo intake recognise them. The payment worksheet still treats the original bill as fully payable, and the credit-at-risk page leaves credit notes out.
+- **Build on it:** Confirm the netting rule with a CA, then apply it to the unpaid share in `eligibility/payments.py` and to the guard page.
+- **Check:** A bill settled partly by a credit note does not show as unpaid in the payment worksheet.
 
-### OI-010 · ticket all · Front-end click paths are mostly untested
+### OI-010 · ticket all · Front-end click paths are not tested
 - **Kind:** Limit
-- **What:** Pages were built and loaded; many buttons (IMS decide and bulk accept, policy save and upload, payments link, RCM run, part D sign, intake preview, load and decide, photo upload) were only tested through the API. A React hydration warning (#418) appeared on the eligibility page and was not investigated.
-- **Build on it:** Add browser-level tests (Playwright or the built-in browser) for each page's main action; investigate the hydration warning.
+- **What:** CI has a smoke test that signs up and loads the home page, nothing more. No test presses a button. A React hydration warning (#418) seen on the eligibility page was never investigated.
+- **Build on it:** Add browser-level tests for each page's main action; check whether the hydration warning is still there.
 - **Check:** Console shows no errors on each page; each button works once in a recorded run.
 
-### OI-011 · ticket all · Local environment and test conventions
+### OI-011 · ticket all · Tests run only inside the backend image
 - **Kind:** Limit
-- **What:** Local Python is older than the container's, so tests and scripts run only inside the backend image (`docker-compose build -q backend` then `docker-compose run --rm backend pytest -q`; new tests are invisible until the image is rebuilt). Node modules are not installed locally, so type errors surface only at `docker-compose up -d --build frontend`. Tests mutate the shared dev database, so every new test needs cleanup fixtures (reset rules via seed, rerun matching, restore `month.invoice_count`, reindex Qdrant).
-- **Build on it:** Add a CI workflow that does these steps; consider a separate test database.
-- **Check:** CI run is green from a clean checkout.
+- **What:** Local Python is older than the container's, so rebuild first (`docker-compose build -q backend`), then `docker-compose run --rm -e SEED_DEMO=1 backend pytest -q`; new tests are invisible until then. Tests have used their own `gst_test` database and search collections since 23 December 2026, and a CI workflow does these steps (OI-015).
+- **Build on it:** Nothing planned; this is how the project works.
+- **Check:** The full suite passes with that command.
 
 ### OI-012 · ticket all · New app code must not contain law numbers
 - **Kind:** Limit
@@ -82,27 +82,27 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-013 · ticket all · Software installs waiting for your OK
 - **Kind:** Decision
-- **What:** bge-m3 embeddings (FlagEmbedding, torch, about 2 GB), a PDF rasteriser or reader (tickets 23, 24, 27, 28 notices), and an OCR engine (for the classic OCR baseline) are not installed. Nothing is installed without your approval.
-- **Build on it:** Approve each separately; then switch `EMBEDDER=bge-m3`, rerun `POST /api/law/eval`, add PDF reading, and run the classic OCR baseline.
-- **Check:** Probes `bge_m3_absent` and `pdf_unreadable_photo` flip to resolved.
+- **What:** PDFs with text in them are now read (pypdf). Still not installed: bge-m3 embeddings (FlagEmbedding, torch, about 2 GB), a package that turns scanned PDF pages into pictures, and an OCR engine (only for the classic OCR baseline). Nothing is installed without your approval.
+- **Build on it:** Approve each separately; then switch `EMBEDDER=bge-m3` and rerun `POST /api/law/eval`, read scanned PDFs, and run the OCR baseline.
+- **Check:** Probes `bge_m3_absent` and `scanned_pdf_unread` flip to resolved.
 - **Probe:** `bge_m3_absent`
 
-### OI-014 · ticket all · Three ticket boxes are left unticked on purpose
+### OI-014 · ticket all · Ticket boxes left unticked
 - **Kind:** Needs owner
-- **What:** All 32 tickets are built. Left unticked because they need a person: ticket 30 (a CA or accounts practitioner has not reviewed the discovery documents) and ticket 31 (nobody unfamiliar has followed the runbook on another machine). Ticket 1 also has unticked boxes (CI never run on GitHub; clean checkout).
-- **Build on it:** Do the reviews and the other-machine run, then tick the boxes.
-- **Check:** Ticket files 30 and 31 have all boxes ticked.
+- **What:** All 32 tickets are built. Unticked: 01 (CI run, clean checkout), 10 (owner review, bigger shifted set), 11 (confusion tables on a page), 30 (CA review of the discovery documents) and 31 (someone else follows the runbook).
+- **Build on it:** See OI-015, OI-016, OI-017, OI-018, OI-023, OI-057 and OI-059, then tick the boxes.
+- **Check:** `grep '\[ \]' .scratch/gst-itc-recon/issues/*.md` finds nothing.
 
-### OI-015 · ticket 01 · CI workflow written but never run on GitHub
+### OI-015 · ticket 01 · CI has not run on GitHub
 - **Kind:** Not run
-- **What:** The workflow file exists; it has never executed.
-- **Build on it:** Push to GitHub and fix whatever fails.
-- **Check:** Green check on the first push.
+- **What:** The workflow was pushed to main on 24 December 2026 and GitHub lists it as active, but no run exists. The backend tests pass locally. The branch rules in `.github/rulesets/main.json` are not turned on either.
+- **Build on it:** Open a pull request and see whether CI starts; fix whatever fails; then turn on the branch rules (`infra/README.md`).
+- **Check:** A green `ci-ok` on GitHub.
 
 ### OI-016 · ticket 01 · README run steps not tried on a clean checkout
 - **Kind:** Not run
-- **What:** In ticket 31 the assistant followed the first-run steps in a copy holding only the files a clean checkout would have (this found and fixed the ignored `.env.example`). It was not a real clone from a remote, and not done by someone unfamiliar.
-- **Build on it:** Push to a remote, clone it elsewhere and follow `backend/RUNBOOK.md` exactly.
+- **What:** In ticket 31 the assistant followed the first-run steps in a copy holding only the files a clean checkout would have. The code is on GitHub now, so a real clone is possible, but nobody has done it.
+- **Build on it:** Clone it elsewhere and follow `backend/RUNBOOK.md` exactly.
 - **Check:** The steps work with no other knowledge.
 
 ### OI-017 · ticket 10 · Owner review of the taxonomy and sample is not done
@@ -131,52 +131,52 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Check:** A schema check against an official sample passes.
 
 ### OI-021 · ticket 11 · Calibration is of the local TF-IDF model, not System 1
-- **Kind:** Not run
-- **What:** Thresholds come from the local model's isotonic curve. Jev is not run through the same path.
-- **Build on it:** Run Jev through the same path and recalibrate before trusting any threshold for it.
-- **Check:** See the all-tickets System 1 item.
+- **Kind:** Done
+- **What:** Jev was dropped (ADR 0006), so there is nothing else to calibrate. What remains about the local model is in OI-022.
+- **Build on it:** Nothing left.
+- **Check:** See OI-007.
 
-### OI-022 · ticket 11 · Demo explainer uses an older 3-cause local model
+### OI-022 · ticket 11 · The live explainer is an older 3-cause local model
 - **Kind:** Limit
-- **What:** Version `tfidf-logreg/demo-world/...`; once a calibration is applied its proposals are blocked by design. Latency is wall-clock on one machine; thresholds are in raw confidence units. Records carry few features so look-alike classes are confused.
-- **Build on it:** Retrain the demo explainer on the full taxonomy; add evidence fields (e.g. filing date, e-invoice flag).
-- **Check:** Demo explainer version string no longer says 3-cause.
+- **What:** Every company, not only the demo, gets version `tfidf-logreg/demo-world/...`, trained on made-up data with three causes. The routing cut-offs are still provisional; once a calibration for the newer model is applied, this one's proposals are blocked by design. Records carry few features, so look-alike classes are confused.
+- **Build on it:** Train the live explainer on the full taxonomy and apply its calibration together; add evidence fields (e.g. filing date, e-invoice flag).
+- **Check:** The version string names the full world, and `GET /api/ops/status` no longer says the cut-offs are provisional.
 
-### OI-023 · ticket 11 · Confusion tables, System 1 cost and latency not shown for the new scorecard
+### OI-023 · ticket 11 · The scorecard has no page
 - **Kind:** Not built
-- **What:** Latency, cost and confusion are in the API; the page draws confusion tables only for the older demo-world section. System 1 cost and latency are not measured.
-- **Build on it:** Draw per-class confusion in the page for the full world; measure Jev cost and latency per 1,000 decisions.
-- **Check:** The ticket 11 last box can be ticked.
+- **What:** The scorecard and its page were removed from the app with Jev; accuracy, latency and confusion tables come only from `GET /api/scorecard` and `/api/scorecard/cycle1`.
+- **Build on it:** Decide whether customers need it. If not, close this and the ticket 11 box.
+- **Check:** The ticket 11 last box is ticked or dropped.
 
-### OI-024 · ticket 12 · Provider request shapes were written from memory
+### OI-024 · ticket 12 · Anthropic and OpenAI request shapes were never tried on the real services
 - **Kind:** Not run
-- **What:** Anthropic, OpenAI and compatible request formats were never run against a real endpoint; structured output is JSON-in-text parsed, not strict schema mode.
-- **Build on it:** Run one real call per provider type; switch to each provider's strict schema mode where available.
-- **Check:** A real call per provider type is logged with its model version.
+- **What:** The OpenAI-style shape works with Gemini for text and pictures (21 December 2026). The Anthropic shape, OpenAI itself and OpenRouter are untried. Structured output is JSON found in the text, not a strict schema mode.
+- **Build on it:** Run one real call per provider type; use each provider's strict schema mode where available.
+- **Check:** A successful real call per provider type is in `slot_call`.
 
 ### OI-025 · ticket 12 · SSRF guard resolves DNS twice
 - **Kind:** Limit
-- **What:** The guard checks the address, then the HTTP client resolves again, so a hostile DNS server could swap the answer between.
+- **What:** The guard checks the address, then the HTTP client resolves again, so a hostile DNS server could swap the answer between. It matters more now that anyone can sign up.
 - **Build on it:** Pin the resolved address into the connection.
 - **Check:** A test with a flipping resolver is refused.
 
-### OI-026 · ticket 13 · Second-opinion prompts and number check never met real output
+### OI-026 · ticket 13 · Second opinions never met real output; explanations did once
 - **Kind:** Not run
-- **What:** Real models may format numbers or ids in ways the check rejects (fails safe to a person). The check ignores one-digit numbers and cannot catch a wrong word, only a wrong figure or id.
-- **Build on it:** Run on real output and tune the check; consider checking named entities too.
-- **Check:** Rejection rate on real answers is recorded.
+- **What:** In one real run 27 explanations came back and all 27 passed the check; 26 more calls were refused because the free quota ran out. No second opinion has been run. The check ignores one-digit numbers and cannot catch a wrong word, only a wrong figure or id.
+- **Build on it:** Run second opinions on real output and tune the check; count provider errors apart from rejected answers.
+- **Check:** Rejection rate on real second opinions is recorded.
 
-### OI-027 · ticket 13 · No cost reporting or budget cap for slot calls
+### OI-027 · ticket 13 · Model spending is capped by number of calls, not money
 - **Kind:** Limit
-- **What:** Slot calls report tokens but not money; only System 1 has a cost estimate. The LLM-only baseline costs one call per case (about 156 by default) with only a `limit` (max 500).
-- **Build on it:** Add per-model price config and a tenant budget cap.
-- **Check:** A run over budget is refused.
+- **What:** Calls have a daily limit per company, and the shared key has one per company (50) and one for everybody (500). Tokens are recorded but not priced. The LLM-only baseline costs one call per case (about 156 by default, at most 500).
+- **Build on it:** Add prices per model if a money figure is wanted.
+- **Check:** The status shows an estimated cost per day.
 
-### OI-028 · ticket 14 · Guard runs before eligibility
+### OI-028 · ticket 14 · The credit-at-risk page runs before eligibility
 - **Kind:** Limit
-- **What:** Blocked, restricted and late-claim credit is not removed from 'claimed'. Age buckets are display edges, not a legal period. The carry-forward countdown uses the last rolled month end, not today. Six-month carry-forward is exercised in the database over one real month plus a synthetic empty one.
-- **Build on it:** Feed eligibility results (19 to 22) into the guard's claimed figure; use today's date for countdowns once deadlines are verified.
-- **Check:** Guard 'claimed' equals eligible credit in a test world.
+- **What:** The home page's safe-to-claim figure does take out blocked, late, reverse-charge and mixed-use credit. The credit-at-risk page does not, so the two can differ; it says so. Age buckets are display edges, not a legal period. The carry-forward countdown runs from the last rolled month end, not today.
+- **Build on it:** Use the owner figures on the credit-at-risk page; count down from today.
+- **Check:** Both pages show the same claimable credit for a month.
 
 ### OI-029 · ticket 15 · IMS screen records decisions only
 - **Kind:** Limit
@@ -186,25 +186,25 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-030 · ticket 16 · Recall numbers are from the hashing stand-in, on a made-up statute
 - **Kind:** Not run
-- **What:** 31 sections of a fictional Act, so recall at 5 and 10 saturates. Real retrieval quality is unknown.
-- **Build on it:** Install bge-m3 (needs your OK), ingest real official text, rerun `POST /api/law/eval` with `EMBEDDER=bge-m3`, and write a real question set with a CA.
+- **What:** The eval uses 31 sections of a fictional Act, so recall at 5 and 10 saturates. One real section is now stored (OI-031), too little to measure on. Real retrieval quality is unknown.
+- **Build on it:** Install bge-m3 (needs your OK), load more official text, rerun `POST /api/law/eval` with `EMBEDDER=bge-m3`, and write a real question set with a CA.
 - **Check:** Probe `bge_m3_absent` flips; eval reports on real text.
 
-### OI-031 · ticket 16 · No real law has been fetched; site terms and robots unread
-- **Kind:** Not run
-- **What:** The fetcher was tested only against a mock server. Allowlist is cbic-gst.gov.in, gst.gov.in, indiacode.nic.in.
-- **Build on it:** Read the terms and robots of the three sites, then do the first live fetch by hand with the owner watching.
-- **Check:** The first fetch is logged in `fetch_log` with robots honoured.
+### OI-031 · ticket 16 · Only one section of real law is loaded
+- **Kind:** Limit
+- **What:** Section 17 of the CGST Act was fetched from cbic-gst.gov.in on 23 December 2026, after checking robots.txt (`python -m app.law.load_act`). The copy is dated 1 January 2022, so later amendments are missing. It must be loaded again on every new database. The general fetcher has never run on a real page, and the sites' terms of use are unread.
+- **Build on it:** Read the terms; load the current sections 16 and 17 and the related rules.
+- **Check:** `GET /api/law/documents` lists current official texts.
 
 ### OI-032 · ticket 16 · Fetcher and index limits
 - **Kind:** Limit
-- **What:** PDFs are unsupported (most circulars are PDFs); the allowlist is a constant in code; the 60 s per-host interval is checked per database not per process; collections are named by embedder so switching needs `POST /api/law/reindex` and there is no migration command; Qdrant's IDF drifts after many deletes (separate collections per scope and a reindex endpoint are the workaround). Port 6340 is used on the host because 6333 was taken by another container.
-- **Build on it:** Add PDF text extraction (needs OK), a tenant-editable allowlist, a reindex migration command.
+- **What:** The general fetcher refuses PDFs (most circulars are PDFs); only the section 17 loader reads one. The allowlist is a constant in code; the 60 s per-host interval is checked per database; collections are named by embedder so switching needs `POST /api/law/reindex`; Qdrant's IDF drifts after many deletes. Port 6340 is used on the host because 6333 was taken by another container.
+- **Build on it:** Let the fetcher read PDFs (pypdf is already installed); an allowlist companies can edit.
 - **Check:** A circular PDF is fetched, indexed and found by a question.
 
 ### OI-033 · ticket 17 · Some policy answers inform a person but decide nothing
 - **Kind:** Limit
-- **What:** The rounding limit, approval limit, ledger categories, supplier notes, one-at-a-time review, credit-note, planned day, last date and flag level now act on the screens named beside each question. "Categories you always claim in full" only triggers a warning. A policy document is stored and searchable, but its text is not turned into answers. The approval limit covers confirming pairs and settling bills, not editing or loading them.
+- **What:** The rounding limit, approval limit, ledger categories, supplier notes, one-at-a-time review, credit-note, planned day, last date and flag level act on the screens named beside each question. "Categories you always claim in full" only triggers a warning. A policy document can be uploaded and is used to check reply drafts, but its text is not turned into answers. The approval limit covers confirming pairs and settling bills, not editing or loading them.
 - **Build on it:** Suggest answers from an uploaded policy document for a person to accept; extend the approval limit to corrections if a company asks.
 - **Check:** `tests/test_team_work.py` changes each acting answer and sees the result change.
 
@@ -221,16 +221,16 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** First live run under supervision; PDF support; require an effective date on approval.
 - **Check:** A real change is detected and approved end to end.
 
-### OI-036 · ticket 19 · Blocked-credit categories, list shape and exceptions
+### OI-036 · ticket 19 · Blocked-credit list is a standard rule, and shorter than the Act
 - **Kind:** Needs CA
-- **What:** Categories (motor vehicle, food and beverage, club membership, construction, none, unknown) and 'a ledger decides the category' are this project's encodings. The research document names only four example categories and says its list is incomplete; exceptions (for example goods vehicles) are not modelled.
-- **Build on it:** CA supplies the real list with exceptions and effective dates.
-- **Check:** Rule `blocked_credit_list_17_5` becomes Verified and results stop saying Needs CA.
+- **What:** The list (vehicles, food, club, construction, personal use) and its exceptions, asked as plain questions, were read from the Act on 21 December 2026 and are used at once (ADR 0007). The Act's list is longer: gifts and lost goods, for example, are not covered.
+- **Build on it:** A CA checks the list and its questions; add the missing categories.
+- **Check:** Rule `blocked_credit_list_17_5` is Verified for a real company.
 
 ### OI-037 · ticket 19 · Category classifier accuracy is optimistic
 - **Kind:** Limit
-- **What:** Held-out 99.8% is optimistic (same phrase pools as training). The shifted set is 60 lines written by the assistant; treat 90% as an upper estimate. The demo books have no narrations and only six ledgers. A mapping is per ledger, so a ledger reused for different uses ('Repairs') needs a person. No real law text is stored, so live results show no citation yet.
-- **Build on it:** Collect real-looking narrations from the owner; load real law text so citations resolve.
+- **What:** Held-out 99.8% is optimistic (same phrase pools as training). The shifted set is 60 lines written by the assistant; treat 90% as an upper estimate. The demo books have no narrations and only six ledgers. The guess only fills in the form: the owner's answer decides. Section 17 is stored now, so a result can cite it, but no live result has been checked since it was loaded.
+- **Build on it:** Collect real-looking narrations from the owner; run eligibility again on a loaded month and look at the citations.
 - **Check:** A live result shows a citation to a real passage.
 
 ### OI-038 · ticket 20 · Payment-rule assumptions need a CA
@@ -241,20 +241,20 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-039 · ticket 20 · Payment worksheet gaps
 - **Kind:** Not built
-- **What:** No memory of what an earlier return already reversed; reversals show in the month they fall due; no Approver sign-off; bank lines and payments arrive by API only (file import for bank statements not built); the supplier tax status is typed by hand and has no legitimate source feed.
-- **Build on it:** Add a ledger of past reversals, sign-off, bank-statement file intake (reuse ticket 23 mapping), and decide a legitimate supplier-status source.
+- **What:** A list of payments can now be uploaded (CSV or Excel). Still missing: memory of what an earlier return already reversed; an Approver's sign-off on this worksheet; bank lines and the supplier's tax status have no page, only the API, and the status has no legitimate source.
+- **Build on it:** Add a ledger of past reversals, sign-off, a bank-statement upload, and decide a legitimate supplier-status source.
 - **Check:** A reversal made last month is not repeated this month.
 
 ### OI-040 · ticket 21 · Reverse-charge and import handling is partial
 - **Kind:** Limit
-- **What:** The model question (spec `rcm`) is untested on real narrations; the local fallback only looks for the words 'reverse charge' or 'RCM'. Customs records arrive by API only; imports match the books by Bill of Entry number only. Self-invoice and payment voucher are named as steps, not generated. Reverse-charge tax is not added to the guard or leakage totals. The 100% removal figure is on easy planted rows.
-- **Build on it:** Customs file intake via the ticket 23 mapper; generate vouchers; feed totals to the guard; score the question on harder narrations.
+- **What:** Beyond the CA's lists, a bill counts as reverse charge only if its text says 'reverse charge' or 'RCM'. Customs records arrive by API only; imports match the books by Bill of Entry number only. Self-invoice and payment voucher are named as steps, not generated. Bills recognised as reverse charge or imports are kept out of the safe-to-claim figure and marked for a CA; that tax is not in the return figures. The 100% removal figure is on easy planted rows.
+- **Build on it:** A customs file upload; generate vouchers; add imports and reverse charge to the return figures; score on harder narrations.
 - **Check:** A harder planted set drops below 100% and is reported honestly.
 
 ### OI-041 · ticket 22 · Mixed-use formulas are the simple spec shape
 - **Kind:** Assumption
-- **What:** Inputs: credit x exempt / total; capital goods: credit / spread months x ratio. The real rules have an annual true-up, exclusions and the return-table layout. Non-business use is a plain percentage; common ledgers are marked by hand.
-- **Build on it:** CA reviews the formulas; add the true-up and the return layout mapping; infer common ledgers.
+- **What:** Inputs: credit x exempt / total; capital goods: credit / spread months x ratio. The real rules have an annual true-up, exclusions and the return-table layout. Non-business use is a plain percentage. Turnover and common ledgers can only be entered through the API; no page asks for them.
+- **Build on it:** CA reviews the formulas; add the true-up, the return layout and a form for the inputs.
 - **Check:** Worksheet matches a CA's hand-worked year.
 
 ### OI-042 · ticket 22 · Part D gaps
@@ -266,27 +266,27 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-043 · ticket 23 · File intake coverage and heuristics
 - **Kind:** Limit
-- **What:** Not read: old .xls, PDFs. Tally's XML export is read from the tag names in its published format, but no file from a real Tally has been tried. Dates are read day first (a month-first file is misread silently when both parts are 12 or less). The 24-month date window is a heuristic. The unseen-layout set is 5 invented layouts (accuracy 69%, cryptic layout 18%) and small-model proposals were never run for real. The page asks for the file again at each step.
-- **Build on it:** Try real Tally exports, add month-first detection, a larger layout set from real offices, a staged upload on the page.
+- **What:** Not read: old .xls and purchase registers in PDF. Tally's XML and Excel exports are read from the published format, but no file from a real Tally has been tried. Dates are read day first: a month-first file is misread silently when both parts are 12 or less. The 24-month date window is a heuristic. The unseen-layout set is 5 invented layouts (accuracy 69%, cryptic layout 18%) and mapping by a model has never been run for real.
+- **Build on it:** Detect month-first files; try real Tally exports; a larger layout set from real offices.
 - **Check:** A real Purchase Register, in Excel and in XML, loads with the same totals Tally shows.
 
-### OI-044 · ticket 24 · Photo reading accuracy is simulated
-- **Kind:** Not run
-- **What:** No image was rendered and no vision model called: the figures show what checks and routing add on stand-in readers. Classic OCR was not run (no engine installed). The review curve is worse than confidence-only at 5% reviewed because capped fields tie.
-- **Build on it:** Collect fictional invoice photos with noise (blur, tilt, fold, bilingual), run a real vision slot and a real OCR baseline, break ties by trust then confidence.
+### OI-044 · ticket 24 · Photo reading was tried on 21 made-up pictures, not real bills
+- **Kind:** Limit
+- **What:** On 21 December 2026 Gemini read 21 generated pictures. Against the answer key, 5 of 152 fields were wrong across 4 of the 19 documents that have one (two GSTINs, one pair of tax amounts, one taxable value), and every wrong field was flagged. But all 21 went to review, so nothing passed straight through; a later fix for blank tax fields has not been tried on a real model. The accuracy shown by the photo eval is still simulated, and OCR was not run.
+- **Build on it:** Run the 21 pictures again to see how many pass unaided, then try real bills (blur, tilt, fold, bilingual).
 - **Check:** The photo eval is rerun on real photos and its note drops the 'simulated' warning.
 
 ### OI-045 · ticket 24 · Photo route limits
 - **Kind:** Limit
-- **What:** A PDF is read only if it contains text; a scanned one is refused with advice to take a photo. Trust is a rule (confidence capped by failed checks), not System 1 as the spec described; the highlight is a box over the whole picture rather than a zoomed crop and depends on the model returning boxes; correcting a value in review works through the API (`fix`) only, not on the page.
-- **Build on it:** Turn scanned PDF pages into pictures (needs a new package), a trained or System 1 trust model, a zoomed crop, an edit field on the page.
+- **What:** A PDF is read only if it contains text; a scanned one is refused with advice to take a photo. Trust is a rule (confidence capped by failed checks), not a trained model. A person can now correct every value on the page, but the page does not show where on the picture a value was read.
+- **Build on it:** Turn scanned PDF pages into pictures (needs a new package); mark the place of each value on the picture.
 - **Check:** Probe `scanned_pdf_unread` flips when scanned PDFs are read.
 - **Probe:** `scanned_pdf_unread`
 
 ### OI-046 · ticket 25 · Supplier filing feed is simulated; no legitimate source
 - **Kind:** Decision
-- **What:** How to see a supplier's return early and legitimately is unconfirmed (CA and platform terms). Everything shows 'simulated'. The product path uses the rules score only; the local model and System 1's Score head are not used there.
-- **Build on it:** Decide a legitimate source, swap the feed (the rest should not change), then run the Score head through the same eval.
+- **What:** How to see a supplier's return early and legitimately is unconfirmed (CA and platform terms). Everything shows 'simulated'. The app uses the rules score only.
+- **Build on it:** Decide a legitimate source and swap the feed (the rest should not change).
 - **Check:** Probe `feed_is_simulated` flips when a non-simulated source exists.
 - **Probe:** `feed_is_simulated`
 
@@ -298,9 +298,9 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-048 · ticket 25 · Chase inputs without data
 - **Kind:** Not built
-- **What:** B2C misreport and wrong-GSTIN asks have no data; `book_record.irn` and e-way bills have no loader; late history in the database path means 'not seen filed'; the e-way value is Needs CA.
-- **Build on it:** Add loaders (ticket 23 mapper), a confirmed late-filing history, and verify `eway_threshold`.
-- **Check:** A chase item shows an IRN or e-way flag on real loaded rows.
+- **What:** The app has nothing to load e-invoice numbers (`book_record.irn`) or e-way bills, and no data on bills a supplier reported as consumer sales. Late history means 'not seen filed'. The e-way value is Needs CA.
+- **Build on it:** Add loaders, a confirmed late-filing history, and verify `eway_threshold`.
+- **Check:** A chase item shows an e-invoice or e-way flag on real loaded rows.
 
 ### OI-049 · ticket 26 · Chase drafting never ran with a real small model; Hindi unreviewed
 - **Kind:** Not run
@@ -316,32 +316,32 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-051 · ticket 27 · Notice formula and reply period need a CA
 - **Kind:** Needs CA
-- **What:** The recompute assumes a notice compares credit claimed with the portal copy month by month and nets credit offered but not claimed. `notice_reply_days` is Needs CA, so the countdown works only from a typed deadline until it is verified. Only DRC-01C is supported.
-- **Build on it:** A CA confirms the formula for each notice type and the reply period; add ASMT-10 and others if wanted.
+- **What:** The recompute assumes a notice compares credit claimed with the portal copy month by month and nets credit offered but not claimed. DRC-01C and ASMT-10 get a recompute and a draft reply; DRC-01 gets figures and evidence only. `notice_reply_days` is Needs CA, so the countdown needs a deadline typed or read from the notice.
+- **Build on it:** A CA confirms the formula for each notice type and the reply periods.
 - **Check:** `notice_reply_days` is Verified and a served-on date alone gives a deadline.
 
-### OI-052 · ticket 27 · Notice eval is a self-consistency check, and notices are typed in
+### OI-052 · ticket 27 · Notice eval is a self-consistency check
 - **Kind:** Limit
-- **What:** Precision and recall of 1.0 come from comparing with the same exact-key rule the portal uses. The notice scan or text is not read; amount, dates and type are typed. Months before the first loaded month cannot be attributed.
-- **Build on it:** Parse a notice through intake (vision or text) with field checks; try real-shaped notices once available.
-- **Check:** A scanned notice produces the same fields a person would type.
+- **What:** Precision and recall of 1.0 come from comparing with the same exact-key rule the portal uses. A notice PDF with text in it is now read and recorded by itself; no real notice has been tried. Months before the first loaded month cannot be attributed.
+- **Build on it:** Try real-shaped notices once available.
+- **Check:** A real notice gives the same fields a person would type.
 
 ### OI-053 · ticket 28 · Scanned notices are not read and no strong model drafts the reply
 - **Kind:** Not built
-- **What:** Only typed notice text is parsed (by pattern). The reply is a deterministic template; no strong model narrative was built or run, though the checks would apply to it.
-- **Build on it:** Read scans through the vision slot with field checks; add an optional strong-model narrative that must pass the same checks; run on real-shaped notices.
+- **What:** Typed notices and PDFs with text are parsed by pattern; scans are not. The reply is a fixed template. A strong model can check an edited reply against the cited law, but it does not write one, and that check has not run on a real model.
+- **Build on it:** Read scans through the vision slot with field checks; if wanted, a model-written narrative that must pass the same checks.
 - **Check:** A scan gives the same fields as typing; a model draft passes or falls back to the template.
 
 ### OI-054 · ticket 28 · Reply citations depend on a corpus that is thin
 - **Kind:** Limit
-- **What:** References come from the law corpus (fixture and offline embeddings). Real notice-relevant provisions are not loaded, so most drafts carry none. The outcome-prediction check is a phrase list.
+- **What:** The only real law stored is section 17, which says nothing about claiming more than the portal shows, so replies skip it and carry no references. The outcome-prediction check is a phrase list.
 - **Build on it:** Load the official provisions a CA lists; extend the phrase list with a CA's examples; install bge-m3 once approved.
 - **Check:** A draft for a real-shaped notice carries resolving references from official sources.
 
 ### OI-055 · ticket 29 · Evidence sources have no loaders and are not read
 - **Kind:** Not built
-- **What:** Receipt records, lorry receipts, delivery proof and e-way bills have no intake (the e-way table is filled by SQL or tests); a linked document reference is taken on trust; PDFs are not read. Fuzzy leads are only punctuation/case for e-way bills and ticket 20's bank suggestions.
-- **Build on it:** Loaders through the ticket 23 mapper, PDF reading once approved, and leads that compare date and amount. Ask a CA which exhibits they expect.
+- **What:** Receipt records, lorry receipts, delivery proof and e-way bills have no intake (the e-way table is filled by SQL or tests); a linked document reference is taken on trust. Fuzzy leads are only punctuation/case for e-way bills and the bank suggestions.
+- **Build on it:** Loaders and document reading, and leads that compare date and amount. Ask a CA which exhibits they expect.
 - **Check:** A pack for a real-shaped notice lists the exhibits a CA expects.
 
 ### OI-056 · ticket 29 · Linking an exhibit does not update the payment ticket's own records
@@ -368,10 +368,10 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** Have another person follow the runbook on a clean machine and record the time and every stumble; run a restore drill.
 - **Check:** A recorded time and drill result in the ticket; runbook fixes from the stumbles.
 
-### OI-060 · ticket 31 · Ops status has no page and no outbound alerts; stack is dev-grade
+### OI-060 · ticket 31 · Ops status has no page and no alerts; the stack in use is for development
 - **Kind:** Not built
-- **What:** Monitoring is an endpoint read on demand. Caps are daily, UTC, System 1 in dollars (estimated) and slots by call count. TLS, real sign-in, rate limiting and off-site backups are not done (runbook section 9).
-- **Build on it:** Add a status page and a scheduled check that sends alerts; harden before any real data.
+- **What:** Monitoring is an endpoint read on demand. Caps are daily, in UTC, by number of calls. TLS, a firewall with sign-in limits, managed backups and email alarms are written for AWS but not applied (OI-068).
+- **Build on it:** Apply the AWS setup or do runbook section 9 another way; add a page or a scheduled check for the app's own alerts.
 - **Check:** An alert reaches a person without them looking; section 9 items done and reviewed.
 
 ### OI-061 · ticket 32 · The demo, trust note, onboarding runbook and two-week plan have not been reviewed or rehearsed with real people
@@ -380,11 +380,11 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** Rehearse the demo once with a real vision model; send the trust note to a CA; change the status lines after review.
 - **Check:** The three documents name a reviewer and date; a recorded live demo run exists.
 
-### OI-062 · ticket 32 · The results page recomputes its figures on every load
+### OI-062 · ticket 32 · The results figures have no page and are recomputed on every call
 - **Kind:** Limit
-- **What:** `/api/results` runs the evaluations when asked (a few seconds, no cache) and lists the register by reading the file. The figures are synthetic and some rest on simulated inputs; the page says so. The cause scorecard is the local model's, with System 1 not run.
-- **Build on it:** Cache results per build; add System 1 and real-model rows once they have been run.
-- **Check:** A real-model row appears on the page with its own label.
+- **What:** `/api/results` runs the evaluations when asked (a few seconds, no cache) and lists this register by reading the file. No page shows it. The figures are synthetic and some rest on simulated inputs; the answer says so.
+- **Build on it:** Decide whether it is needed; if so, add a page, a cache per build and real-model rows.
+- **Check:** A real-model row appears with its own label.
 
 ### OI-063 · ticket all · GSTR-2B upload has never seen a real file
 - **Kind:** Not run
@@ -392,10 +392,10 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** Try it on a real JSON and a real Excel from the portal, then load amendments (they replace the original invoice).
 - **Check:** Totals per section equal the portal's own summary for a real month.
 
-### OI-064 · ticket all · Open sign-up has no email check, password reset or limit on new accounts
+### OI-064 · ticket all · Open sign-up has no email check, password reset by email or sign-up limit
 - **Kind:** Not built
-- **What:** Anyone who can reach the site can create a company for any valid GSTIN, and each company gets the shared AI allowance. A forgotten password can only be replaced from the command line. An owner cannot invite staff from the screen.
-- **Build on it:** Email verification, reset by email, a rate limit in front of `/api/signup`, team invites.
+- **What:** Anyone who can reach the site can create a company for any valid GSTIN. The shared AI key has a daily limit for all companies together, so its bill is bounded, but one person can use up everybody's share. Owners can add staff and reset their passwords on the Team page; an owner who forgets their own needs the command line.
+- **Build on it:** Email verification, reset by email, a limit on `/api/signup` (the AWS firewall has one, not applied yet).
 - **Check:** A second sign-up from an unverified address cannot use the shared AI key.
 
 ### OI-065 · ticket all · One answer per supplier decides all of that supplier's bills
@@ -409,3 +409,15 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **What:** An auditor given chosen months is kept to them on the month pages and the month list only; notices and the history log show every month. A supplier's reply link is stored as it is, so anyone who reads the database could answer in the supplier's name; it allows 20 answers and stops after 30 days. A demand notice (DRC-01) gets figures and evidence but no draft reply.
 - **Build on it:** Filter notices and the history log by the auditor's months; keep only a hash of the link; a rate limit in front of `/api/reply`.
 - **Check:** An auditor limited to one month cannot see another month's notice or history entries.
+
+### OI-067 · ticket all · Security audit: medium and low findings are open
+- **Kind:** Housekeeping
+- **What:** The audit of 23 December 2026 found 13 high issues: 12 were fixed or reduced, and one was accepted by the owner. Of the 17 medium and 7 low ones, the report marks only the sign-off race as fixed; later upgrades may have closed a few more, which nobody has rechecked. The report is kept outside this public repository.
+- **Build on it:** Go through the medium findings one by one; do these and OI-064 before outside sign-ups. Revisit the accepted one then too.
+- **Check:** Every finding in the report is marked fixed or accepted.
+
+### OI-068 · ticket all · The AWS setup has never been applied
+- **Kind:** Not run
+- **What:** `infra/` describes the whole stack and passes an offline plan against a fake AWS. No account, domain or certificate is connected, and the deploy workflow does nothing until `AWS_ROLE_ARN` is set. It costs money every month once applied.
+- **Build on it:** Price it, then follow `infra/README.md`. Settle OI-003, OI-064 and OI-067 first.
+- **Check:** The deploy workflow finishes and the site answers over HTTPS.

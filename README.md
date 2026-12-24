@@ -14,7 +14,7 @@ First put your own `SECRET_KEY` in `.env` (see `.env.example`); the app will not
 docker compose up --build
 ```
 
-Open http://localhost:3000 and create an account for a business. With `SEED_DEMO=1`, dev-only seeded accounts (executive, approver and ca, for tenants Demo A and Demo B) are defined in `backend/app/db.py`. Use `docker-compose` (hyphen) if the `docker compose` plugin isn't installed.
+Open http://localhost:3000 and create an account for a business. With `SEED_DEMO=1`, dev-only seeded accounts (executive, approver and ca, for tenants Demo A and Demo B) are created with the password in `DEMO_PASSWORD`. Use `docker-compose` (hyphen) if the `docker compose` plugin isn't installed.
 
 ## Test
 

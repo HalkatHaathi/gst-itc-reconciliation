@@ -16,12 +16,13 @@ One buyer (a fictional Pune packaging firm), one month (November 2026), 192 invo
 ```bash
 python3 testdata/gen.py                                    # only if you want to regenerate
 docker cp testdata/portal/gstr2b_112026.json gstreconiliation-backend-1:/tmp/
-docker exec -i gstreconiliation-backend-1 python - s4 < testdata/load.py     # new label = clean company
+export DEMO_PASSWORD=$(openssl rand -hex 16)                  # keep it to sign in later
+docker exec -i -e DEMO_PASSWORD gstreconiliation-backend-1 python - s4 < testdata/load.py     # new label = clean company
 python3 testdata/e2e.py --label s4                         # books, review, match, imports, notices, rejects
 python3 testdata/e2e.py --label s4 --photos                # after the Flow images are saved
 ```
 
-The label creates company "Stress s4" with `executive@s4.test` (also approver, ca) and the dev password from `backend/app/db.py`. To click through it yourself, sign in at http://localhost:3000 and upload the four files on the Intake page.
+The label creates company "Stress s4" with `executive@s4.test` (also approver, ca) and the password in `DEMO_PASSWORD`. To click through it yourself, sign in at http://localhost:3000 and upload the four files on the Intake page.
 
 ## What the first run found (tenant s3, API only, not the UI)
 
