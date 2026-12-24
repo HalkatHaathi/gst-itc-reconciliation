@@ -95,8 +95,8 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-015 · ticket 01 · CI has not run on GitHub
 - **Kind:** Not run
-- **What:** The workflow was pushed to main on 24 December 2026 and GitHub lists it as active, but no run exists. The backend tests pass locally. The branch rules in `.github/rulesets/main.json` are not turned on either.
-- **Build on it:** Open a pull request and see whether CI starts; fix whatever fails; then turn on the branch rules (`infra/README.md`).
+- **What:** The workflow is on GitHub and active, but neither the push to main nor the first pull request (24 December 2026) started a run. The owner's GitHub account and its repositories return 404 to anyone signed out, which points to a restriction on the account, not a fault in the workflow. The backend tests pass locally. The branch rules in `.github/rulesets/main.json` are not turned on either.
+- **Build on it:** The owner asks GitHub Support to lift the restriction; then push a commit, fix whatever fails, and turn on the branch rules (`infra/README.md`).
 - **Check:** A green `ci-ok` on GitHub.
 
 ### OI-016 · ticket 01 · README run steps not tried on a clean checkout
