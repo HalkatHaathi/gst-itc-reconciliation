@@ -95,7 +95,7 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-015 · ticket 01 · CI has not run on GitHub
 - **Kind:** Not run
-- **What:** The workflow is on GitHub and active, but neither the push to main nor the first pull request (24 December 2026) started a run. The owner's GitHub account and its repositories return 404 to anyone signed out, which points to a restriction on the account, not a fault in the workflow. The backend tests pass locally. The branch rules in `.github/rulesets/main.json` are not turned on either.
+- **What:** The workflow is on GitHub and active, but neither the push to main nor the first pull request (24 December 2026) started a run. The owner's GitHub account and its repositories return 404 to anyone signed out, which points to a restriction on the account, not a fault in the workflow. The backend tests pass locally. The branch rules in `.github/rulesets/main.json` are not turned on either. On 28 December 2026 the code was also pushed to the private repository Barnamoyy/gst-itc-reconciliation, and no run started there either.
 - **Build on it:** The owner asks GitHub Support to lift the restriction; then push a commit, fix whatever fails, and turn on the branch rules (`infra/README.md`).
 - **Check:** A green `ci-ok` on GitHub.
 
