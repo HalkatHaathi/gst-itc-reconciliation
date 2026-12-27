@@ -72,7 +72,7 @@ Open http://localhost:3000 and create an account for a business. Use `docker-com
 docker compose run --rm -e SEED_DEMO=1 backend pytest -q
 ```
 
-This starts the database if needed. Tests run on their own `gst_test` database and search collections, never the app's. CI (`.github/workflows/ci.yml`) is set up to run the same command, plus a frontend build and a smoke test; it has not run on GitHub yet ([OI-015](backend/OPEN_ITEMS.md)).
+This starts the database if needed. Tests run on their own `gst_test` database and search collections, never the app's. CI (`.github/workflows/ci.yml`) runs the same command, plus a frontend build and a smoke test.
 
 ## Reset
 
