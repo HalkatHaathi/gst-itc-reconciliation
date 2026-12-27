@@ -16,9 +16,9 @@ TARGET_PRECISION = 0.95  # of what is offered as a proposal, at least this share
 MIN_SUPPORT = 30
 
 
-def model_version(train_seeds=None, months: int = 6) -> str:
+def model_version(train_seeds=None, months: int = 6, n: int = 400) -> str:
     seeds = train_seeds or full.SPLITS["train"]
-    return f"tfidf-logreg/full-world/seeds-{'-'.join(map(str, seeds))}/months-{months}/sklearn-{sklearn.__version__}"
+    return f"tfidf-logreg-numbers/full-world/seeds-{'-'.join(map(str, seeds))}/months-{months}/invoices-{n}/sklearn-{sklearn.__version__}"
 
 
 @lru_cache(maxsize=8)
@@ -96,7 +96,7 @@ def fit(n: int, months: int = 6) -> dict:
     hok = [int(p == l) for p, (_, l) in zip(hpred, held)]
     iso = IsotonicRegression(y_min=0, y_max=1, out_of_bounds="clip").fit(conf, ok)
     return {
-        "head": "cause", "model_version": model_version(months=months), "calibration_exceptions": len(cal), "heldout_exceptions": len(held),
+        "head": "cause", "model_version": model_version(months=months, n=n), "calibration_exceptions": len(cal), "heldout_exceptions": len(held),
         "target_precision": TARGET_PRECISION, "high": t["high"] if t["high"] is not None else 1.0, "low": t["low"], "proposals_enabled": t["high"] is not None,
         "ece_raw": ece(hconf, hok), "ece_calibrated": ece([float(x) for x in iso.predict(hconf)], hok),
         "reliability": reliability(hconf, hok), "coverage_curve": coverage_curve(hconf, hok),

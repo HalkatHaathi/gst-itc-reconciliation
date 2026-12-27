@@ -42,7 +42,7 @@ def _late_or_early(conn, tenant_id: int, period: str) -> list[dict]:
         " where s.tenant_id = %s and s.status = 'mismatch_in_period' and p.itc_available = 'Y' and p.doc_type <> 'credit_note' and greatest(b.period, p.period) = %s", (tenant_id, period)).fetchall()
 
 
-def summary(conn, tenant_id: int, period: str, approved: bool = False, today: date | None = None) -> dict:
+def summary(conn, tenant_id: int, period: str, approved: bool = False, today: date | None = None, most: int | None = 200) -> dict:
     y, m = int(period[:4]), int(period[5:7])
     month_end = date(y, m, calendar.monthrange(y, m)[1])
     # A return is filed after its month ends, so that is the earliest day this credit can be claimed.
@@ -169,7 +169,7 @@ def summary(conn, tenant_id: int, period: str, approved: bool = False, today: da
         ask.append({"supplier_key": q["supplier_key"], "supplier_name": q["supplier_name"], "amount": f"{q['amount']:.2f}", "bills": q["bills"], "what": q["what"], "guess": guess,
                     "question": (words.get(guess) or CATEGORIES[guess]) if flagged else None})
     ask.sort(key=lambda a: a["question"] is None)  # the doubtful ones first
-    show = lambda k: {"amount": f"{total[k]:.2f}", "count": len(lists[k]), "items": sorted(lists[k], key=lambda i: -Decimal(i["amount"]))[:200]}
+    show = lambda k: {"amount": f"{total[k]:.2f}", "count": len(lists[k]), "items": sorted(lists[k], key=lambda i: -Decimal(i["amount"]))[:most]}
     return {
         "period": period, "approved": approved, "bills": loaded["n"], "compared": portal > 0 and loaded["n"] == len(items), "in_2b": portal, "has_2b": portal > 0,
         "safe": f"{sum(safe.values(), Decimal(0)):.2f}" if portal else None, "safe_by_tax": {h: f"{v:.2f}" for h, v in safe.items()} if portal else None,

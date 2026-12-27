@@ -124,10 +124,10 @@ export default async function Exceptions({
       </nav>
       {ticks && items.length > 0 && <SettleBar key={status ?? "all"} status={status} back={back} />}
       {items.length > 0 && (
-      <Table className="min-w-[46rem]">
+      <Table className={status === "reconciled" ? "min-w-[46rem]" : "min-w-[60rem]"}>
         <TableHeader>
-          <TableRow>{ticks && <TableHead className="w-8"><span className="sr-only">Tick</span></TableHead>}<TableHead>Status</TableHead><TableHead>Supplier</TableHead><TableHead>Invoice no (raw)</TableHead>
-            <TableHead className="text-right">Taxable (₹)</TableHead><TableHead className="text-right">Tax (₹)</TableHead>{status !== "reconciled" && <><TableHead>What differs</TableHead><TableHead>Next step</TableHead></>}</TableRow>
+          <TableRow>{ticks && <TableHead className="w-8"><span className="sr-only">Tick</span></TableHead>}<TableHead className="w-28">Status</TableHead><TableHead>Supplier</TableHead><TableHead>Invoice no (raw)</TableHead>
+            <TableHead className="w-28 text-right">Taxable (₹)</TableHead><TableHead className="w-24 text-right">Tax (₹)</TableHead>{status !== "reconciled" && <><TableHead className="w-60">What differs</TableHead><TableHead className="w-40">Next step</TableHead></>}</TableRow>
         </TableHeader>
         <TableBody>
           {items.map((i) => (
@@ -214,12 +214,12 @@ function Talk({ i, team, back, canTalk }: { i: Item; team: Person[]; back: strin
 function Reason({ w, month, invoice, causes, canAct }: { w: Why; month: string; invoice: string; causes: { cause: string }[]; canAct: boolean }) {
   const hidden = <><input type="hidden" name="explanation" value={w.id} /><input type="hidden" name="id" value={month} /></>;
   return (
-    <div className="mt-2 grid min-w-56 max-w-xs gap-1 border-t pt-2 whitespace-normal">
+    <div className="mt-2 grid gap-1 border-t pt-2 whitespace-normal [overflow-wrap:anywhere]">
       {w.state === "rejected" ? <p className="text-muted-foreground">Suggested reason rejected by {w.reviewed_by}.</p>
-        : <p className="font-medium">{w.state === "pending" ? "Likely: " : ""}{w.narration?.reason ?? w.label}</p>}
+        : <p className="font-medium">{w.state === "pending" && w.cause !== "UNKNOWN" ? "Likely: " : ""}{w.narration?.reason ?? w.label}</p>}
       {w.state === "edited" && <p>{w.final_action}</p>}
       {w.narration && <p className="text-muted-foreground">{w.narration.next_action} (Written by {w.narration.model_version})</p>}
-      {w.state === "pending" && w.queue !== "proposal" && <p className="text-warn">Not sure. {w.queue_reason}</p>}
+      {w.state === "pending" && w.queue !== "proposal" && w.cause !== "UNKNOWN" && <p className="text-warn">Not sure. {w.queue_reason}</p>}
       {w.opinion && <p className="text-muted-foreground">Second opinion: {w.opinion.reason ?? w.opinion.why}</p>}
       <details><summary className="cursor-pointer text-muted-foreground">Evidence</summary>{w.evidence.map((e) => <div key={e}>{w.supplied[e]}</div>)}</details>
       {w.state !== "pending" ? w.state !== "rejected" && <p className="text-muted-foreground">Checked by {w.reviewed_by}</p> : canAct && (
@@ -244,11 +244,13 @@ function NextStep({ i, month, canEdit, cause }: { i: Item; month: string; canEdi
   const inBooks = i.side === "book";
   // The step that fits the likely reason is drawn as the main button.
   const askable = inBooks && i.status === "only_in_books" && !i.duplicate && i.doc_type !== "credit_note" && !!i.gstin && i.gstin !== "UNREGISTERED";
-  const main = i.duplicate ? "remove" : askable && (!cause || cause.startsWith("SUP_")) ? "ask" : cause && /^(BUY_|INV_(WRONG_GSTIN|NUMBER|VALUE))/.test(cause) ? "fix" : "";
+  const pairs = askable && cause === "INV_NUMBER_FORMAT";  // a pair to confirm, not an entry to correct
+  const main = i.duplicate ? "remove" : pairs ? "pair" : askable && (!cause || cause.startsWith("SUP_")) ? "ask" : cause && /^(BUY_|INV_(WRONG_GSTIN|VALUE))/.test(cause) ? "fix" : "";
   const advice = i.doc_type === "credit_note" && inBooks && !i.duplicate ? "Already taken off your claim, whether or not the supplier has reported it. Check the amount, then settle it."
     : i.duplicate
     ? inBooks ? "Entered twice. Remove the extra one." : "The portal lists this twice. Reject the extra one."
     : i.status === "only_on_portal" ? "If you have this bill, add it. If it is not yours, reject it."
+    : pairs ? "The portal has what looks like this bill under another number. Compare the two, then confirm the pair."
     : i.status === "only_in_books" ? "Check our entry. If it is right, ask the supplier to file it and carry it to next month."
     : inBooks ? "Compare with the bill. Correct our entry, ask the supplier to amend theirs, or accept the lower amount." : "If their figure is wrong, keep it pending or reject it.";
   return (
@@ -257,7 +259,8 @@ function NextStep({ i, month, canEdit, cause }: { i: Item; month: string; canEdi
         {i.status === "only_on_portal" && !i.duplicate && <Link href="/intake">Add the bill</Link>}
         <Link href={`/months/${month}/ims`}>Decide in IMS</Link>
       </p>}
-      {askable && <Link href={`/months/${month}/chase`} className={main === "ask" ? buttonVariants({ size: "sm" }) : undefined}>Ask the supplier</Link>}
+      {pairs && <Link href={`/months/${month}/review`} className={buttonVariants({ size: "sm" })}>Review the pair</Link>}
+      {askable && !pairs && <Link href={`/months/${month}/chase`} className={main === "ask" ? buttonVariants({ size: "sm" }) : undefined}>Ask the supplier</Link>}
       {inBooks && canEdit && (
         <>
           <Popup id={`fix-${i.id}`} variant={main === "fix" ? "default" : "outline"} label="Correct entry" title={`Correct ${i.invoice_no} in our books`}>

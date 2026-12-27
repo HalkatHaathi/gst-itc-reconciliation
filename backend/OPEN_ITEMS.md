@@ -58,7 +58,7 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-009 · ticket all · Credit notes are netted in the claim, but not in the payment worksheet or the guard page
 - **Kind:** Limit
-- **What:** Credit notes now come off the safe-to-claim figure, the Excel file and the signed figure, once each (ADR 0008), and file and photo intake recognise them. The payment worksheet still treats the original bill as fully payable, and the credit-at-risk page leaves credit notes out.
+- **What:** Credit notes now come off the safe-to-claim figure, the Excel file and the signed figure, once each (ADR 0008), and file and photo intake recognise them. The payment worksheet still treats the original bill as fully payable, and the claim check and age table on the credit-at-risk page leave credit notes out (its safe figure takes them off).
 - **Build on it:** Confirm the netting rule with a CA, then apply it to the unpaid share in `eligibility/payments.py` and to the guard page.
 - **Check:** A bill settled partly by a credit note does not show as unpaid in the payment worksheet.
 
@@ -82,7 +82,7 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-013 · ticket all · Software installs waiting for your OK
 - **Kind:** Decision
-- **What:** PDFs with text in them are now read (pypdf). Still not installed: bge-m3 embeddings (FlagEmbedding, torch, about 2 GB), a package that turns scanned PDF pages into pictures, and an OCR engine (only for the classic OCR baseline). Nothing is installed without your approval.
+- **What:** PDFs with text in them are now read (pypdf). Still not installed: bge-m3 run locally (FlagEmbedding, torch, about 2 GB; not needed if OI-030 uses it through OpenRouter), a package that turns scanned PDF pages into pictures, and an OCR engine (only for the classic OCR baseline). Nothing is installed without your approval.
 - **Build on it:** Approve each separately; then switch `EMBEDDER=bge-m3` and rerun `POST /api/law/eval`, read scanned PDFs, and run the OCR baseline.
 - **Check:** Probes `bge_m3_absent` and `scanned_pdf_unread` flip to resolved.
 - **Probe:** `bge_m3_absent`
@@ -136,11 +136,11 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** Nothing left.
 - **Check:** See OI-007.
 
-### OI-022 · ticket 11 · The live explainer is an older 3-cause local model
+### OI-022 · ticket 11 · The live explainer has only seen made-up data
 - **Kind:** Limit
-- **What:** Every company, not only the demo, gets version `tfidf-logreg/demo-world/...`, trained on made-up data with three causes. The routing cut-offs are still provisional; once a calibration for the newer model is applied, this one's proposals are blocked by design. Records carry few features, so look-alike classes are confused.
-- **Build on it:** Train the live explainer on the full taxonomy and apply its calibration together; add evidence fields (e.g. filing date, e-invoice flag).
-- **Check:** The version string names the full world, and `GET /api/ops/status` no longer says the cut-offs are provisional.
+- **What:** Since 25 December 2026 every company gets the model the scorecard measures, trained on all planted causes, and a cause is named only when the records support it. So a bill that is simply missing from the portal is left as not known unless a source says the supplier has not filed: reverse charge, imports, marketplace orders and bulk journals look the same in the records. A bill the portal has in another month is called that, without saying why. A look-alike whose number is altogether different gets no cause. Two things remain: the training data is made up, and the routing cut-offs are still provisional until an approver applies the calibration (fitted on made-up data it lowers the sure mark from 0.90 to about 0.67, so wait for real history). The rules were tightened after looking at the shifted set, so its score is no longer an independent check of them.
+- **Build on it:** Train on reviewed real history; add evidence fields (ledger, narration, filing date, e-invoice flag) so more causes can be named; then have an approver run `POST /api/calibration/apply`.
+- **Check:** `GET /api/ops/status` no longer says the cut-offs are provisional, and the model version names reviewed history.
 
 ### OI-023 · ticket 11 · The scorecard has no page
 - **Kind:** Not built
@@ -172,11 +172,11 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 - **Build on it:** Add prices per model if a money figure is wanted.
 - **Check:** The status shows an estimated cost per day.
 
-### OI-028 · ticket 14 · The credit-at-risk page runs before eligibility
+### OI-028 · ticket 14 · The claim check and the carried list still hold credit that is not allowed
 - **Kind:** Limit
-- **What:** The home page's safe-to-claim figure does take out blocked, late, reverse-charge and mixed-use credit. The credit-at-risk page does not, so the two can differ; it says so. Age buckets are display edges, not a legal period. The carry-forward countdown runs from the last rolled month end, not today.
-- **Build on it:** Use the owner figures on the credit-at-risk page; count down from today.
-- **Check:** Both pages show the same claimable credit for a month.
+- **What:** Since 24 December 2026 the credit-at-risk page shows the home page's safe figure and the same reasons, ages only credit that can still be claimed, and counts down from today. Two parts still use the whole books: the claim check, on purpose, because the portal compares that way; and the carried-forward list, which can include a blocked bill. The page says so. Age buckets are display edges, not a legal period.
+- **Build on it:** Leave credit that can never be claimed out of the carried-forward list.
+- **Check:** A bill answered as blocked is not carried forward.
 
 ### OI-029 · ticket 15 · IMS screen records decisions only
 - **Kind:** Limit
@@ -186,9 +186,9 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-030 · ticket 16 · Recall numbers are from the hashing stand-in, on a made-up statute
 - **Kind:** Not run
-- **What:** The eval uses 31 sections of a fictional Act, so recall at 5 and 10 saturates. One real section is now stored (OI-031), too little to measure on. Real retrieval quality is unknown.
-- **Build on it:** Install bge-m3 (needs your OK), load more official text, rerun `POST /api/law/eval` with `EMBEDDER=bge-m3`, and write a real question set with a CA.
-- **Check:** Probe `bge_m3_absent` flips; eval reports on real text.
+- **What:** The eval uses 31 sections of a fictional Act, so recall at 5 and 10 saturates. One real section is now stored (OI-031), too little to measure on. bge-m3 through OpenRouter is built (`EMBEDDER=bge-m3-openrouter`) but tested against a fake provider only, never the real one. Real retrieval quality is unknown.
+- **Build on it:** Put a new OpenRouter key in `EMBEDDER_KEY`, set `EMBEDDER=bge-m3-openrouter`, run `POST /api/law/reindex` and `POST /api/law/eval`; load more official text; write a real question set with a CA. The AWS setup does not pass these two settings yet.
+- **Check:** The eval names `bge-m3-openrouter` and reports on real text.
 
 ### OI-031 · ticket 16 · Only one section of real law is loaded
 - **Kind:** Limit
@@ -266,8 +266,8 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 
 ### OI-043 · ticket 23 · File intake coverage and heuristics
 - **Kind:** Limit
-- **What:** Not read: old .xls and purchase registers in PDF. Tally's XML and Excel exports are read from the published format, but no file from a real Tally has been tried. Dates are read day first: a month-first file is misread silently when both parts are 12 or less. The 24-month date window is a heuristic. The unseen-layout set is 5 invented layouts (accuracy 69%, cryptic layout 18%) and mapping by a model has never been run for real.
-- **Build on it:** Detect month-first files; try real Tally exports; a larger layout set from real offices.
+- **What:** Not read: old .xls and purchase registers in PDF. Tally's XML and Excel exports are read from the published format, but no file from a real Tally has been tried. Whether the day or the month comes first is worked out from the whole date column, for bills and payment lists. A date that could still be either waits for a person, or is refused in a payment list. One gap: a file with nothing to settle it, whose dates also fit the month read day first, is taken as day first. The 24-month date window is a heuristic. The unseen-layout set is 5 invented layouts (accuracy 69%, cryptic layout 18%) and mapping by a model has never been run for real.
+- **Build on it:** Try real Tally exports; a larger layout set from real offices.
 - **Check:** A real Purchase Register, in Excel and in XML, loads with the same totals Tally shows.
 
 ### OI-044 · ticket 24 · Photo reading was tried on 21 made-up pictures, not real bills
@@ -335,7 +335,7 @@ To add an item: copy a block, give it the next id, keep the six field names exac
 ### OI-054 · ticket 28 · Reply citations depend on a corpus that is thin
 - **Kind:** Limit
 - **What:** The only real law stored is section 17, which says nothing about claiming more than the portal shows, so replies skip it and carry no references. The outcome-prediction check is a phrase list.
-- **Build on it:** Load the official provisions a CA lists; extend the phrase list with a CA's examples; install bge-m3 once approved.
+- **Build on it:** Load the official provisions a CA lists; extend the phrase list with a CA's examples; turn on bge-m3 (OI-030).
 - **Check:** A draft for a real-shaped notice carries resolving references from official sources.
 
 ### OI-055 · ticket 29 · Evidence sources have no loaders and are not read

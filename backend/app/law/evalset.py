@@ -44,5 +44,5 @@ def run(conn, embedder=None) -> dict:
             for k in KS:
                 row[f"recall@{k}"] = round(row[f"recall@{k}"] / row["n"], 3)
     out["note"] = ("The statute is made up and small (31 sections, two versions), so these numbers show that the machinery works, not how well bge-m3 reads real law; recall at 5 and 10 saturates, and only recall at 1 separates the modes. The Hindi-English questions share their key nouns with the English text, so they are easier than real ones. "
-                   + ("These figures come from the offline hashing stand-in, which matches words and word pieces, not meaning: they are NOT bge-m3 figures, and Hindi-English questions here only work where the words are shared." if embedder.standin else "Measured with bge-m3."))
+                   + ("These figures come from the offline hashing stand-in, which matches words and word pieces, not meaning: they are NOT bge-m3 figures, and Hindi-English questions here only work where the words are shared." if embedder.standin else f"Measured with {embedder.name}."))
     return out

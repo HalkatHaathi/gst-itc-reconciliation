@@ -32,6 +32,7 @@ const REASON: Record<string, string> = {
 const reason = (flag: string) => {
   if (REASON[flag]) return REASON[flag];
   const name = (f: string) => FIELD_LABEL.find(([k]) => k === f)?.[1] ?? f;
+  if (flag.startsWith("date_order:")) return `The day and month may be swapped: this could also be ${flag.slice(11)}. Compare it with the bill, and correct the date if needed.`;
   if (flag.startsWith("low_trust:")) return `${name(flag.slice(10))}: the reading is doubtful. Compare it with the bill.`;
   if (flag.startsWith("not_tax_invoice:")) return `This looks like a ${flag.slice(16).replace(/_/g, " ")}, not a tax invoice. Usually reject it.`;
   if (flag.endsWith("_unreadable")) return `${name(flag.slice(0, -11))} could not be read.`;

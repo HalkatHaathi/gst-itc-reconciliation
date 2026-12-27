@@ -1,7 +1,7 @@
 """Claim-versus-portal guard: how much credit the books would claim for a month against what the portal's own copy supports.
 
-Pure arithmetic on Decimals, no model. It runs before eligibility rules, so blocked or ineligible purchases are not yet taken out of
-`claimed`. The level at which the portal would flag a return is a rule-table value (`claim_comparison_threshold`) and is not
+Pure arithmetic on Decimals, no model. It leaves blocked or ineligible purchases in `claimed`, as the portal's own comparison does;
+`owner.summary` takes them out. The level at which the portal would flag a return is a rule-table value (`claim_comparison_threshold`) and is not
 decided here.
 """
 from dataclasses import dataclass, replace

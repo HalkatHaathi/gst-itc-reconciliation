@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 from ..audit import audit
 from ..auth import User, current_user, require
 from ..db import connect
-from ..taxonomy import CLASSES, UNKNOWN
+from ..taxonomy import CLASSES
 from . import actions
 from .run import explain_month
 
@@ -46,7 +46,7 @@ def explanations(month_id: int, queue: Literal["proposal", "second_opinion", "hu
             " from explanation e join book_record b on b.id = e.book_id left join app_user u on u.id = e.reviewed_by"
             " where e.tenant_id = %s and e.period = %s and (%s::text is null or e.queue = %s) and (%s::text is null or e.state = %s)"
             " order by e.id", (user.tenant_id, month["period"], queue, queue, state, state)).fetchall()
-    return [{**r, "label": CLASSES.get(r["cause"], UNKNOWN)} for r in rows]
+    return [{**r, "label": CLASSES.get(r["cause"], "The records do not show why.")} for r in rows]
 
 
 class Decision(BaseModel):

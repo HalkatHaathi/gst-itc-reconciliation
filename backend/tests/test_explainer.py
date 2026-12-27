@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.db import DEV_PASSWORD, connect
 from app.explain import actions, evidence
-from app.explain.router import route
+from app.explain.router import route, settle
 from app.explain.run import explain_month
 from app.main import app
 from app.match.exceptions import ExceptionRecord
@@ -60,6 +60,26 @@ def test_a_cause_that_needs_a_portal_record_cannot_be_a_proposal_when_there_is_n
     assert q == "human" and "conflict" in why.lower()
 
 
+def test_a_cause_the_records_cannot_support_is_not_named():
+    for cause in ("ELG_RCM", "ELG_IMPORT", "ELG_ECOM_NO_GSTIN", "BUY_BULK_JOURNAL", "SUP_LATE_FILING", "BUY_PARTIAL_INVNO", "INV_WRONG_GSTIN"):
+        assert settle(cause, 0.99, "only_in_books", False, "absent", False)[0] == "UNKNOWN", cause
+    assert settle("BUY_PARTIAL_INVNO", 0.95, "only_in_books", False, "in_2b", True) == ("BUY_PARTIAL_INVNO", 0.95)  # a look-alike was found
+    assert settle("BUY_PARTIAL_INVNO", 0.95, "only_in_books", False, "not_filed", False) == ("SUP_LATE_FILING", 1.0)  # a source says so
+    assert settle("BUY_LATE_BOOKING", 0.4, "mismatch_in_period", False, "in_2b", False) == ("TIM_PERIOD_MISMATCH", 1.0)
+    assert settle("INV_VALUE_DIFF", 0.9, "mismatch_in_period", False, "in_2b", False) == ("INV_VALUE_DIFF", 0.9)
+    assert settle("ELG_RCM", 0.9, "only_in_books", True, "absent", False) == ("INV_DUPLICATE", 1.0)
+
+
+def test_the_two_numbers_are_compared_before_anyone_is_told_of_a_typing_mistake():
+    from app.match.exceptions import number_match
+    assert number_match("value_date", "KTQ00152", ["GST/2026/152"]) == "same_serial"
+    assert number_match("value_date", "INV-154", ["INV-145"]) == "one_char"
+    assert number_match("value_date", "INV-145", ["GST/2026/99", "INV-146"]) == "one_char"  # the closest look-alike counts
+    assert number_match("value_date", "INV-145", ["GST/2026/99"]) == number_match("value_date", "ABC", ["XYZ"]) == "different"
+    assert number_match("normalised_number", "INV-60", ["INV/60"]) == "same"
+    assert rec(proposal_tier="value_date", number_match="same_serial").lookalike and not rec(proposal_tier="value_date", number_match="different").lookalike
+
+
 # ---- evidence ----
 
 def rec(**kw):
@@ -106,6 +126,7 @@ def test_every_exception_gets_an_explanation_with_cause_probability_route_eviden
         assert i["action"] and i["state"] == "pending" and i["queue_reason"]
     causes = {i["cause"] for i in got}  # no filing-date source here, so nobody is accused of filing late
     assert causes == {"UNKNOWN", "INV_NUMBER_FORMAT", "INV_VALUE_DIFF"}
+    assert all("Choose" not in i["label"] for i in got)  # that sentence is for the model
 
 
 def test_the_route_says_local_and_the_model_is_named(client):

@@ -10,6 +10,7 @@ from ..audit import audit
 from ..auth import User, current_user, require
 from ..db import connect
 from ..law import checker, store
+from ..law.embed import EmbedderUnavailable
 from ..policy import check as policy_check
 from ..rules.table import lookup
 from . import blocked, classify, evalset
@@ -31,7 +32,10 @@ def _month(conn, user: User, month_id: int):
 
 def cite(conn, category: str, as_of: date) -> tuple[dict | None, str | None]:
     """The stored passage nearest to the category, or (None, why). A citation that does not resolve is a hard failure for that result."""
-    hits = store.search(conn, f"blocked credit not available {CATEGORIES[category]}", as_of, "hybrid", 5)
+    try:
+        hits = store.search(conn, f"blocked credit not available {CATEGORIES[category]}", as_of, "hybrid", 5)
+    except EmbedderUnavailable:
+        return None, "Law search was not available when this ran, so nothing is cited. Run it again later"
     if not hits:
         return None, "No law text is stored for this date yet, so there is nothing to cite"
     hits = [h for h in hits if checker.relevant(h, classify.KEYWORDS[category])]

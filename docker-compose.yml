@@ -27,6 +27,8 @@ services:
       QDRANT_URL: http://qdrant:6333
       QDRANT_API_KEY: ${QDRANT_API_KEY:-dev-only-qdrant-key}
       DATABASE_URL: postgresql://gst:gst-dev-only@db:5432/gst
+      EMBEDDER: ${EMBEDDER:-hashing}
+      EMBEDDER_KEY: ${EMBEDDER_KEY:-}
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env, see .env.example}
       APP_AI_KEY: ${APP_AI_KEY:-}
       APP_AI_MODEL: ${APP_AI_MODEL:-}

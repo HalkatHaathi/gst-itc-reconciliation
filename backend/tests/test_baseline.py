@@ -42,7 +42,7 @@ def test_rules_only_ever_answer_with_a_known_class():
 def test_features_come_from_the_exception_record_only():
     fields = set(ExceptionRecord.__dataclass_fields__)
     assert fields == {"book_id", "status", "duplicate", "gstin_valid", "invno_valid", "invno", "taxable", "deltas",
-                      "date_delta_days", "proposal_tier", "proposal_candidates"}
+                      "date_delta_days", "proposal_tier", "proposal_candidates", "number_match"}
     text = tfidf.text(rec(invno="ABC/26-27/0145", status="mismatched", deltas={"taxable": "5.00"}))
     assert not any(c.lower() in text.lower() for c in CLASSES), "a class name must never appear in the features"
     assert "ABC" not in text and "0145" not in text, "only the shape of the invoice number is used, not its characters"

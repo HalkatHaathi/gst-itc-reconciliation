@@ -289,3 +289,56 @@ def test_matching_again_rewrites_only_the_results_that_changed(client):
     new = [k for k in after if k not in before]
     assert len(new) == 1 and after[new[0]][1] == "only_in_books"
     assert sum(after[k][0] != v[0] for k, v in before.items()) <= 2  # at most the rows the new bill could touch
+
+
+# ---- which comes first, the day or the month ----
+
+NOV = "2026-11"
+
+
+@pytest.mark.parametrize("column,order", [(["05/11/2026", "25/11/2026"], "day"), (["11/05/2026", "11/25/2026"], "month"), (["05/11/2026", "06/11/2026"], None),
+                                          (["25/11/2026", "11/26/2026"], "mixed"), (["46331", "25/11/2026"], "mixed"), (["46331", "46332"], None), (["2026-11-05", ""], None)])
+def test_the_whole_column_says_which_way_its_dates_are_written(column, order):
+    assert normalise.date_order(column) == order
+
+
+@pytest.mark.parametrize("text,order,got,other", [
+    ("05/11/2026", None, date(2026, 11, 5), None),  # nothing says, and day first fits the month
+    ("11/05/2026", None, date(2026, 5, 11), date(2026, 11, 5)),  # nothing says, and month first fits better: ask
+    ("11/05/2026", "day", date(2026, 5, 11), None),  # a late bill in a file known to be day first
+    ("11/05/2026", "month", date(2026, 11, 5), None),
+    ("11/25/2026", "month", date(2026, 11, 25), None),
+    ("05/11/2026", "month", date(2026, 5, 11), date(2026, 11, 5)),  # one typing error must not turn a whole Indian file round unseen
+    ("11/05/2026", "mixed", date(2026, 5, 11), date(2026, 11, 5)),
+    ("05/11/2026", "mixed", date(2026, 11, 5), None),
+    ("46153", "mixed", date(2026, 5, 11), date(2026, 11, 5)),  # Excel already swapped it
+    ("46153", None, date(2026, 5, 11), None),
+    ("11/11/2026", "mixed", date(2026, 11, 11), None),
+    ("2026-05-11", "month", date(2026, 5, 11), None),
+    ("11/25/2026", None, None, None)])
+def test_a_date_is_read_the_way_its_column_is_written_or_a_person_is_asked(text, order, got, other):
+    assert normalise.read_date(text, order, NOV) == (got, other)
+
+
+def dated(no, day):
+    return f"{G},ITEST-{no},{day},1000.00,90.00,90.00,0,1180.00,Shree Traders"
+
+
+def test_a_month_first_file_loads_with_the_right_dates(client):
+    r = post(client, "/api/intake/commit", csv_text(dated(1, "11/05/2026"), dated(2, "11/25/2026"))).json()
+    assert (r["clean"], r["review"], r["month_first"]) == (2, 0, True)
+    with connect() as conn:
+        got = conn.execute("select invoice_date from book_record where invoice_no like 'ITEST-%' order by invoice_no").fetchall()
+    assert [g["invoice_date"] for g in got] == [date(2026, 11, 5), date(2026, 11, 25)]
+
+
+def test_a_date_that_could_be_either_waits_for_a_person_who_settles_it(client):
+    r = post(client, "/api/intake/commit", csv_text(dated(1, "11/05/2026"), dated(2, "11/06/2026"))).json()
+    assert (r["clean"], r["review"], r["month_first"]) == (0, 2, False)
+    a, b = client.get("/api/intake/review", headers=hdr(client)).json()
+    assert a["flags"] == ["date_order:2026-11-05"] and a["record"]["invoice_date"] == "2026-05-11"
+    say = lambda i, **fix: client.post(f"/api/intake/rows/{i}/decision", json={"decision": "accept", "fix": fix}, headers=hdr(client)).status_code
+    assert say(a["id"], invoice_date="2026-11-05") == 200 and say(b["id"]) == 200  # corrected, and accepted as it stood
+    with connect() as conn:
+        got = conn.execute("select invoice_date from book_record where invoice_no like 'ITEST-%' order by invoice_no").fetchall()
+    assert [g["invoice_date"] for g in got] == [date(2026, 11, 5), date(2026, 6, 11)]

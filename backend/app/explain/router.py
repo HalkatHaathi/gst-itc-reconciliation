@@ -3,19 +3,24 @@
 # Causes that need a portal record to be absent, and causes that need one to be present. Structure, not law.
 NEEDS_ABSENT = {"SUP_LATE_FILING", "SUP_QRMP_NO_IFF", "SUP_CANCELLED", "SUP_B2C_MISREPORT", "SUP_NO_IRN"}
 NEEDS_PAIRED = {"INV_VALUE_DIFF", "TIM_PERIOD_MISMATCH"}
+# Causes that say the books entry is a miswritten copy of a portal record, so a look-alike must have been found there.
+NEEDS_LOOKALIKE = {"INV_NUMBER_FORMAT", "INV_WRONG_GSTIN", "BUY_MANUAL_ENTRY", "BUY_PARTIAL_INVNO"}
 
 
-def settle(cause: str, p: float, status: str, duplicate: bool, supplier: str) -> tuple[str, float]:
+def settle(cause: str, p: float, status: str, duplicate: bool, supplier: str, lookalike: bool) -> tuple[str, float]:
     """What the records themselves already prove beats what a model guesses from wording.
 
     supplier: 'not_filed' when a source says the supplier has not filed, 'in_2b' when other invoices of theirs are on the portal this month,
     'absent' when none are. A missing invoice looks the same whether the supplier is late, left it out or never made the sale, so without
-    a source nobody is told that a supplier is late.
+    a source nobody is told that a supplier is late. Nor can the records tell reverse charge, an import, a marketplace order or a bulk
+    journal apart from any other missing invoice: the model would be guessing from the style of the number.
     """
     if duplicate:
         return "INV_DUPLICATE", 1.0
-    if status == "only_in_books" and cause in NEEDS_ABSENT and supplier != "not_filed":
-        return "UNKNOWN", p
+    if status == "mismatch_in_period" and cause != "INV_VALUE_DIFF":
+        return "TIM_PERIOD_MISMATCH", 1.0  # why the months differ is not in the records
+    if status == "only_in_books" and not (lookalike and cause in NEEDS_LOOKALIKE):
+        return ("SUP_LATE_FILING", 1.0) if supplier == "not_filed" and not lookalike else ("UNKNOWN", p)
     return cause, p
 
 

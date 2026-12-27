@@ -103,7 +103,7 @@ def labelled_exceptions(seed: int, n: int = 812) -> list:
     free = lambda side, recs: [r for r in recs if results[(side, r.id)].partner_id is None and not results[(side, r.id)].duplicate]
     proposals = propose(free("book", books), free("portal", portal), Settings(), frozenset())
     cause = {t["book_row"]: t["primary_cause"] for t in world["truth"]}
-    return [(r, cause[r.book_id]) for r in exception_records(books, results, proposals)]
+    return [(r, cause[r.book_id]) for r in exception_records(books, results, proposals, portal)]
 
 
 def shifted_cases() -> list:
@@ -125,7 +125,7 @@ def full_exceptions(profile: str, seed: int, n: int, months: int = 6) -> list:
     free = lambda side, recs: [r for r in recs if results[(side, r.id)].partner_id is None and not results[(side, r.id)].duplicate]
     proposals = propose(free("book", books), free("portal", portal), Settings(), frozenset())
     cause = {t["book_row"]: t["primary_cause"] for t in world["truth"] if t["book_row"]}
-    return [(r, cause[r.book_id]) for r in exception_records(books, results, proposals)]
+    return [(r, cause[r.book_id]) for r in exception_records(books, results, proposals, portal)]
 
 
 def exception_coverage(world: dict) -> dict:
@@ -134,7 +134,7 @@ def exception_coverage(world: dict) -> dict:
     books, portal = to_recs(world)
     results = match(books, portal)
     free = lambda side, recs: [r for r in recs if results[(side, r.id)].partner_id is None and not results[(side, r.id)].duplicate]
-    exc = {r.book_id for r in exception_records(books, results, propose(free("book", books), free("portal", portal), Settings(), frozenset()))}
+    exc = {r.book_id for r in exception_records(books, results, propose(free("book", books), free("portal", portal), Settings(), frozenset()), portal)}
     out: dict = {}
     for t in world["truth"]:
         if t["book_row"]:

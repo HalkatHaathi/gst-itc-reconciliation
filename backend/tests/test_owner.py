@@ -151,8 +151,8 @@ def test_credit_notes_come_off_and_a_bill_that_arrives_a_month_late_is_claimed_o
 
 def test_a_bill_past_its_last_date_is_not_safe(client):
     h, _ = new_owner(client)
-    books(client, h, bill(1, "OLD", 1000, day="10-02-2026"), bill(1, "NEW", 100))
-    load_2b(client, h, statement({1: [inv("OLD", 1000, day="10-02-2026"), inv("NEW", 100)]}))
+    books(client, h, bill(1, "OLD", 1000, day="13-02-2026"), bill(1, "NEW", 100))
+    load_2b(client, h, statement({1: [inv("OLD", 1000, day="13-02-2026"), inv("NEW", 100)]}))
     answer(client, h, s1="business")
     v = view(client, h)
     assert v["safe"] == "100.00" and v["buckets"]["too_late"]["amount"] == "1000.00"
@@ -320,10 +320,10 @@ def test_a_one_rupee_rounding_difference_is_a_match_and_more_is_not():
 
 
 def test_a_supplier_is_not_called_late_without_a_source():
-    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "in_2b")[0] == "UNKNOWN"
-    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "absent")[0] == "UNKNOWN"
-    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "not_filed")[0] == "SUP_LATE_FILING"
-    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", True, "absent")[0] == "INV_DUPLICATE"
+    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "in_2b", False)[0] == "UNKNOWN"
+    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "absent", False)[0] == "UNKNOWN"
+    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", False, "not_filed", False)[0] == "SUP_LATE_FILING"
+    assert settle("SUP_LATE_FILING", 0.97, "only_in_books", True, "absent", False)[0] == "INV_DUPLICATE"
 
 
 def test_the_apps_own_ai_key_works_for_a_company_with_none_and_stops_at_the_daily_limit(client, monkeypatch):
@@ -388,3 +388,28 @@ def test_one_tax_type_never_supports_another_in_credit_at_risk(client):
     with connect() as conn:  # a notice about total credit still nets the types
         tenant = conn.execute("select tenant_id from month where id = %s", (mid,)).fetchone()["tenant_id"]
         assert guard.from_db(conn, tenant, P, "total")["excess"] == "0.00"
+
+
+def test_credit_at_risk_shows_the_same_figures_as_the_home_page(client):
+    h, _ = new_owner(client)
+    books(client, h, bill(1, "A1", 1000), bill(2, "B1", 500), bill(3, "C1", 300, "Staff Welfare", "lunch catering"), bill(4, "D1", 200), bill(5, "E1", 90))
+    mid = next(m["id"] for m in client.get("/api/months", headers=h).json() if m["period"] == P)
+    risk = lambda: client.get(f"/api/months/{mid}/leakage", headers=h).json()
+    assert risk()["safe"] is None  # nothing to compare with yet, so no figure
+    load_2b(client, h, statement({1: [inv("A1", 1000)], 2: [inv("B1", 400)], 3: [inv("C1", 300)], 5: [inv("E1", 90)]}))
+    answer(client, h, s1="business", s2="business", s3="FOOD_BEVERAGE")
+    v, r = view(client, h), risk()
+    assert r["safe"] == v["safe"] == "1400.00"
+    assert {k: b["amount"] for k, b in r["outside"].items()} == {k: b["amount"] for k, b in v["buckets"].items()}
+    # 100 differs, 200 not reported, 90 waits for an answer. The blocked 300 can never be claimed, so it is not at risk.
+    assert r["total"] == "390.00" == f"{sum(Decimal(b['amount']) for b in r['buckets']):.2f}"
+    assert r["outside"]["blocked"] == {"amount": "300.00", "count": 1, "stuck": False}
+
+
+def test_credit_at_risk_ages_every_bill_not_only_the_200_the_home_page_lists(client):
+    h, _ = new_owner(client)
+    books(client, h, *(bill(1, f"N{i}", 10) for i in range(205)))
+    load_2b(client, h, statement({2: [inv("Z1", 5)]}))
+    mid = view(client, h)["id"]
+    r = client.get(f"/api/months/{mid}/leakage", headers=h).json()
+    assert r["total"] == "2050.00" and sum(b["count"] for b in r["buckets"]) == 205

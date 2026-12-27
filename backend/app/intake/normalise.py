@@ -23,6 +23,38 @@ def parse_date(s: str) -> date | None:
     return None
 
 
+NUMERIC = re.compile(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})")
+SERIAL = re.compile(r"\d{5}(\.\d+)?")
+
+
+def date_order(values: list[str]) -> str | None:
+    """How a column of dates is written: "day" or "month" first, None when nothing in it says, "mixed" when it says both. Excel set to American
+    dates turns 05/11 into 11 May and leaves 25/11 as text, so stored dates next to typed ones are mixed too."""
+    vals = [(v or "").strip() for v in values]
+    typed = [(int(m[1]), int(m[2])) for m in map(NUMERIC.fullmatch, vals) if m]
+    day, month = any(a > 12 for a, _ in typed), any(b > 12 for _, b in typed)
+    if day and month or typed and any(map(SERIAL.fullmatch, vals)):
+        return "mixed"
+    return "day" if day else "month" if month else None
+
+
+def read_date(s: str, order: str | None, period: str) -> tuple[date | None, date | None]:
+    """The date, and the other date it could be when a person must choose. Day first unless the column says otherwise; in doubt when the other
+    reading is nearer the month being loaded, or the column is mixed and this date is outside that month."""
+    s = (s or "").strip()
+    typed, d = NUMERIC.fullmatch(s), parse_date(s)
+    if d is None:
+        return (parse_date(f"{typed[2]}/{typed[1]}/{typed[3]}") if typed and order in ("month", "mixed") else None), None
+    if order == "day" or d.day > 12 or d.day == d.month or not (typed or order == "mixed" and SERIAL.fullmatch(s)):
+        return d, None
+    other = date(d.year, d.day, d.month)
+    if order == "month":
+        d, other = other, d
+    here = int(period[:4]) * 12 + int(period[5:7]) - 1
+    away = lambda x: here - month_index(x) if month_index(x) <= here else 999  # noqa: E731  a bill is never from a later month
+    return d, other if (away(d) > 0 if order == "mixed" else away(other) < away(d)) else None
+
+
 def parse_money(s: str) -> Decimal | None:
     t = (s or "").strip().replace(",", "").replace("₹", "").replace("Rs.", "").replace("Rs", "").strip()
     if t == "":
@@ -59,7 +91,7 @@ def month_index(d: date) -> int:
     return d.year * 12 + d.month - 1
 
 
-def normalise(row: dict, mapping: dict, period: str) -> tuple[dict, list[str]]:
+def normalise(row: dict, mapping: dict, period: str, order: str | None = None) -> tuple[dict, list[str]]:
     """mapping: field -> header, or a list of headers to add up. Returns (record, flags). The record holds the parsed values, or None where unreadable."""
     get = lambda f: (row.get(mapping[f] if isinstance(mapping[f], str) else mapping[f][0], "") if f in mapping else "")
     rec, flags = {}, []
@@ -73,7 +105,9 @@ def normalise(row: dict, mapping: dict, period: str) -> tuple[dict, list[str]]:
     rec["invoice_no"] = get("invoice_no")
     if not rec["invoice_no"]:
         flags.append("invoice_no_missing")
-    d = parse_date(get("invoice_date"))
+    d, other = read_date(get("invoice_date"), order, period)
+    if other:
+        flags.append(f"date_order:{other.isoformat()}")
     rec["invoice_date"] = d.isoformat() if d else None
     if d is None:
         flags.append("date_unreadable")

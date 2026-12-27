@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from ..audit import audit, month_changed
 from ..auth import User, current_user, require
 from ..db import connect
-from ..intake.normalise import parse_date, parse_money
+from ..intake.normalise import date_order, parse_money, read_date
 from ..intake.read import Unreadable, read
 from ..leakage.ageing import EDGES
 from ..rules.table import lookup
@@ -171,9 +171,12 @@ def load_payments(body: PaymentFile, user: User = Depends(require(*WHO))):
     if missing:
         raise HTTPException(422, f"The file has no column for: {', '.join(missing)}. Name the columns Bill no, Supplier GSTIN, Payment date and Amount paid")
     good, bad = [], []
+    order, now = date_order([r[col["paid_on"]] for r in rows]), f"{date.today():%Y-%m}"
     for r in rows:
-        day, amount = parse_date(r[col["paid_on"]]), parse_money(r[col["amount"]])
-        if day is None or amount is None:
+        (day, other), amount = read_date(r[col["paid_on"]], order, now), parse_money(r[col["amount"]])
+        if other:
+            bad.append({"invoice_no": r[col["invoice_no"]], "why": f"the date {r[col['paid_on']]} could be {day} or {other}; write it as year-month-day"})
+        elif day is None or amount is None:
             bad.append({"invoice_no": r[col["invoice_no"]], "why": "the date or amount could not be read"})
         else:
             good.append(Payment(invoice_no=r[col["invoice_no"]], supplier_gstin=(r[col["supplier_gstin"]].strip().upper() or None) if "supplier_gstin" in col else None, paid_on=day, amount=amount))

@@ -15,7 +15,7 @@ from ..match import normalise as mn
 from ..match.probable import canonical, fy_tokens
 from ..match.run import run_matching
 from . import evalset, gstr2b, mapping as mp
-from .normalise import normalise
+from .normalise import date_order, normalise
 from .read import Unreadable, read
 
 router = APIRouter()
@@ -175,7 +175,7 @@ def _usable(rec: dict) -> bool:
 def _recheck(rec: dict, period: str) -> tuple[dict, list[str]]:
     """The load checks again, on the values about to reach the books."""
     text = {k: str(v if v is not None else "") for k, v in rec.items()}
-    new, flags = normalise(text, {k: k for k in mp.FIELDS}, period)
+    new, flags = normalise(text, {k: k for k in mp.FIELDS}, period, "day")
     if new["supplier_gstin"] == "UNREGISTERED":  # how a person says the supplier has no GSTIN
         flags.remove("gstin_invalid")
     # an amount that could not be read must be typed in: a blank would otherwise count as zero
@@ -206,8 +206,10 @@ def commit(body: Upload, user: User = Depends(require(*WHO))):
         known = 0
         fid = conn.execute("insert into intake_file (tenant_id, name, kind, sha256, period, received_by) values (%s,%s,%s,%s,%s,%s) returning id", (user.tenant_id, body.name, kind, digest, body.period, user.id)).fetchone()["id"]
         clean = review = 0
+        col = m["invoice_date"] if isinstance(m["invoice_date"], str) else m["invoice_date"][0]
+        order = date_order([r.get(col, "") for r in rows])
         for i, r in enumerate(rows, 1):
-            rec, flags = normalise(r, m, body.period)
+            rec, flags = normalise(r, m, body.period, order)
             if _bill_keys(rec) & there or json.dumps(r, sort_keys=True) in waiting:
                 flags.append("already_in_books")
                 known += 1
@@ -225,7 +227,7 @@ def commit(body: Upload, user: User = Depends(require(*WHO))):
         rematch(conn, user.tenant_id, body.period)
         after_change(conn, user, body.period)
         audit(conn, user, "intake.commit", "intake_file", fid, None, {"name": body.name, "clean": clean, "review": review})
-    return {"file_id": fid, "clean": clean, "review": review, "already": known}
+    return {"file_id": fid, "clean": clean, "review": review, "already": known, "month_first": order == "month"}
 
 
 @router.post("/api/intake/reject-known")

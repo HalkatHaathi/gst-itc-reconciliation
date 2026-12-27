@@ -24,6 +24,10 @@ const KIND: [string, string][] = [
   ["business", "Stock or expenses for the business"], ["FOOD_BEVERAGE", "Food or drinks for me or my staff"], ["MOTOR_VEHICLE", "A car: buying, hiring, insuring or repairing it"],
   ["CLUB_MEMBERSHIP", "Club or gym membership"], ["CONSTRUCTION", "Building or renovating my own property"], ["PERSONAL", "For home or personal use"], ["ask_ca", "Not sure, or a mix: ask a CA"],
 ];
+// Every place a rupee of tax can be when it is not in the safe figure.
+export const OUTSIDE: [string, string][] = [["missing", "Supplier has not reported it"], ["confirm_pair", "Looks like a match, needs your yes"], ["differs", "Amount or tax type differs"], ["answer", "Waiting for your answer"], ["ask_ca", "Ask a CA"],
+  ["blocked", "Not allowed: food, cars, personal and similar"], ["other_month", "Reported in a later month: claim it then"], ["not_available", "The portal says this credit is not available"], ["too_late", "Past the last date to claim"], ["twice", "Entered twice"],
+  ["carried", "Carried to next month"], ["given_up", "You chose not to claim"], ["rounding", "Small rounding differences"]];
 const CA: Record<string, string> = { rcm: "an import, or a purchase where you pay the tax yourself", unsure: "you said you are not sure", mixed: "you also sell things with no GST, so part of this must be given back", deadline: "the last date to claim could not be worked out" };
 const day = (d: string) => d.split("-").reverse().join("-");
 const n = (c: number, one: string, many = `${one}s`) => `${c} ${c === 1 ? one : many}`;
@@ -85,9 +89,7 @@ export async function OwnerHome({ tenant, months, current }: { tenant: string; m
     if (v.not_in_books.count) tasks.push(<Task key="extra" title={`Find missing bills worth ${rupee(v.not_in_books.amount)}`} text={`Suppliers reported ${n(v.not_in_books.count, "bill")} that you have not entered. Add the ones that are yours. If you do not know the supplier, do not claim it.`}><Bills id="extra" title="Reported by suppliers, not in your bills" items={v.not_in_books.items} /><Link href={up} className={buttonVariants({ variant: "outline", size: "sm" })}>Add bills</Link></Task>);
     if (b.ask_ca.count) tasks.push(<Task key="ca" title={`Ask a CA about ${rupee(b.ask_ca.amount)}`} text="This depends on judgement, so it is kept out of the safe figure."><Bills id="ca" title="Ask a CA" items={b.ask_ca.items} note={(x) => `Why: ${CA[x.kind ?? ""] ?? "needs an expert"}`} /></Task>);
   }
-  const rest: [string, string][] = [["missing", "Supplier has not reported it"], ["confirm_pair", "Looks like a match, needs your yes"], ["differs", "Amount or tax type differs"], ["answer", "Waiting for your answer"], ["ask_ca", "Ask a CA"],
-    ["blocked", "Not allowed: food, cars, personal and similar"], ["other_month", "Reported in a later month: claim it then"], ["not_available", "The portal says this credit is not available"], ["too_late", "Past the last date to claim"], ["twice", "Entered twice"],
-    ["carried", "Carried to next month"], ["given_up", "You chose not to claim"], ["rounding", "Small rounding differences"]];
+  const rest = OUTSIDE;
   const open = [...(b.answer.count ? [`${rupee(b.answer.amount)} is waiting for your answers`] : []), ...(b.confirm_pair.count ? [`${n(b.confirm_pair.count, "likely match", "likely matches")} not confirmed`] : []),
     ...(b.missing.count ? [`${n(b.missing.count, "bill")} not reported by suppliers`] : []), ...(b.differs.count ? [`${n(b.differs.count, "bill")} with a different amount`] : []), ...(b.twice.count ? [`${n(b.twice.count, "bill")} entered twice`] : []),
     ...(v.not_in_books.count ? [`${n(v.not_in_books.count, "supplier bill")} not in your books`] : []), ...(v.waiting ? [`${n(v.waiting, "bill")} waiting for a check`] : []),

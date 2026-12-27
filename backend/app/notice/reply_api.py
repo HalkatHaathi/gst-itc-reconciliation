@@ -9,6 +9,7 @@ from ..audit import audit
 from ..auth import User, current_user, require
 from ..db import connect
 from ..law import checker, store
+from ..slots import llm
 from . import parse, reply, rules
 from .api import NO_DRAFT, SUPPORTED, WHO, _get, _view
 
@@ -70,6 +71,8 @@ def _citations(conn, user: User, period: str) -> list[dict]:
 
 def _doubts(conn, user: User, body: str, cites: list[dict]) -> list[str]:
     """A model's reading of the draft against the cited law and the company's own uploaded documents."""
+    if not any(llm.ready(conn, user.tenant_id, s) for s in ("strong", "small")):
+        return []  # nobody would read the passages, so the draft is not sent out to be embedded
     try:
         own = store.search(conn, body[:2000], None, "hybrid", 3, tenant_id=user.tenant_id)
     except Exception:

@@ -1,4 +1,4 @@
-"""Embedders: bge-m3 (dense and sparse, local) and an offline hashing stand-in for tests and development.
+"""Embedders: an offline hashing stand-in (the default), bge-m3 through OpenRouter, and bge-m3 run locally (dense and sparse).
 
 The stand-in matches words and word pieces, not meaning. Retrieval numbers measured with it are NOT bge-m3 numbers and the eval report says so.
 """
@@ -7,6 +7,10 @@ import os
 import re
 import zlib
 from dataclasses import dataclass
+
+import httpx
+
+TRANSPORT = None  # tests put an httpx.MockTransport here
 
 
 @dataclass
@@ -70,11 +74,49 @@ class BgeM3:
         return [Vec([float(x) for x in d], {int(k): float(v) for k, v in s.items()}) for d, s in zip(out["dense_vecs"], out["lexical_weights"])]
 
 
+class OpenRouterBgeM3:
+    """bge-m3 over the network. OpenRouter returns only the dense half, so keywords are matched the way the stand-in does it."""
+    name, dim, standin = "bge-m3-openrouter", 1024, False
+    BATCH = 64
+
+    def __init__(self):
+        self.key = os.environ.get("EMBEDDER_KEY")
+        if not self.key:
+            raise EmbedderUnavailable("EMBEDDER=bge-m3-openrouter needs EMBEDDER_KEY, an OpenRouter key")
+        self.words = Hashing()
+
+    def _dense(self, c: httpx.Client, texts: list[str]) -> list[list[float]]:
+        # zdr: only providers that keep nothing; company policy text goes through here
+        body = {"model": "baai/bge-m3", "input": texts, "encoding_format": "float", "provider": {"data_collection": "deny", "zdr": True}}
+        try:
+            r = c.post("https://openrouter.ai/api/v1/embeddings", headers={"authorization": f"Bearer {self.key}"}, json=body)
+        except httpx.HTTPError as e:
+            raise EmbedderUnavailable(f"The embedding service could not be reached ({type(e).__name__}). Try again.") from None
+        if r.status_code != 200:
+            raise EmbedderUnavailable(f"The embedding service answered {r.status_code}. " + ("Check EMBEDDER_KEY and its credit." if r.status_code in (401, 402, 403) else "Try again in a minute."))
+        try:
+            vecs = [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
+            ok = len(vecs) == len(texts) and all(len(v) == self.dim for v in vecs)
+        except (ValueError, KeyError, TypeError):
+            ok = False
+        if not ok:
+            raise EmbedderUnavailable("The embedding service's answer did not have the expected shape")
+        return vecs
+
+    def embed(self, texts: list[str], query: bool = False) -> list[Vec]:
+        with httpx.Client(transport=TRANSPORT, timeout=30) as c:
+            dense = [v for i in range(0, len(texts), self.BATCH) for v in self._dense(c, texts[i:i + self.BATCH])]
+        return [Vec(d, self.words._sparse(tokens(t), query)) for d, t in zip(dense, texts)]
+
+
+EMBEDDERS = {"hashing": Hashing, "bge-m3": BgeM3, "bge-m3-openrouter": OpenRouterBgeM3}
 _cache: dict = {}
 
 
 def get_embedder():
-    which = os.environ.get("EMBEDDER", "hashing")
+    which = os.environ.get("EMBEDDER") or "hashing"
+    if which not in EMBEDDERS:
+        raise EmbedderUnavailable(f"EMBEDDER must be one of: {', '.join(EMBEDDERS)}")
     if which not in _cache:
-        _cache[which] = BgeM3() if which == "bge-m3" else Hashing()
+        _cache[which] = EMBEDDERS[which]()
     return _cache[which]

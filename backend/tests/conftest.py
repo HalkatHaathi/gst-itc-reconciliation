@@ -15,3 +15,4 @@ if not _name.endswith("_test"):
     os.environ["DATABASE_URL"] = make_conninfo(_url, dbname=f"{_name}_test")
 os.environ.setdefault("DEMO_PASSWORD", secrets.token_urlsafe(16))  # before any test imports app.db
 os.environ["LAW_COLLECTION_PREFIX"] = "test_law"
+os.environ["EMBEDDER"] = "hashing"  # never the paid one, whatever .env says

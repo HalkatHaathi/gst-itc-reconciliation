@@ -71,7 +71,7 @@ def test_cycle1_reports_everything_the_ticket_lists_per_system(card):
     head = card["calibration"]["cause"]
     assert 0 <= head["ece_raw"] <= 1 and 0 <= head["ece_calibrated"] <= 1
     assert head["reliability"] and head["coverage_curve"]
-    assert head["model_version"] == calibration.model_version(card["train_seeds"], card["months"])
+    assert head["model_version"] == calibration.model_version(card["train_seeds"], card["months"], N)
     covs = [x["coverage"] for x in head["coverage_curve"]]
     assert covs == sorted(covs)
 
@@ -80,6 +80,24 @@ def test_router_proposals_are_only_those_above_the_high_threshold_and_accuracy_i
     r = card["heldout"]["systems"]["router"]
     assert sum(r["queues"].values()) == card["heldout"]["n"]
     assert r["proposal_precision"] is None or 0 <= r["proposal_precision"] <= 1
+
+
+def test_the_live_model_knows_every_cause_the_scorecard_measures_and_its_confident_labels_are_right():
+    from app.baseline import local
+    from app.explain.router import settle
+    held = calibration.heldout_data(N, 2)
+    # a cause the live model never heard of can only be labelled wrongly
+    assert {l for _, l in calibration.train_data(N, 2)} <= set(calibration.fit_model(local.N, local.MONTHS).classes_)
+    sure = []
+    for r, label in held:
+        cause, p = settle(*local.choose_cause(r), r.status, r.duplicate, "absent", r.lookalike)
+        if route(cause, p, r.status, 0.9, 0.6)[0] == "proposal":
+            sure.append(cause == ("TIM_PERIOD_MISMATCH" if r.status == "mismatch_in_period" else label))
+    assert len(sure) > 100 and sum(sure) / len(sure) >= 0.95
+
+
+def test_thresholds_fitted_on_another_size_of_model_do_not_pass_as_this_one():
+    assert calibration.model_version(n=400) != calibration.model_version(n=150)
 
 
 def test_cycle1_is_deterministic(card):

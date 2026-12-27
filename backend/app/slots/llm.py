@@ -152,6 +152,11 @@ def _finish(call_id: int, version: str, ok: bool, ms: int, error=None, tin=None,
         c.execute("update slot_call set model_version = %s, ok = %s, latency_ms = %s, error = %s, tokens_in = %s, tokens_out = %s where id = %s", (version, ok, ms, error, tin, tout, call_id))
 
 
+def ready(conn, tenant_id: int, slot: str) -> bool:
+    row = conn.execute("select enabled from model_slot where tenant_id = %s and slot = %s", (tenant_id, slot)).fetchone()
+    return row["enabled"] if row else app_slot(slot) is not None
+
+
 def complete(conn, tenant_id: int, slot: str, messages: list, purpose: str, max_tokens: int = 512) -> dict:
     """Runs an enabled slot. Every result carries the slot and the model version the provider reported, and is logged."""
     row = conn.execute("select provider, base_url, model, key_cipher, enabled from model_slot where tenant_id = %s and slot = %s", (tenant_id, slot)).fetchone()

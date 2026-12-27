@@ -49,7 +49,7 @@ Jev is the only fixed model dependency (OpenRouter key, set by the deployer). Th
 - Keys are encrypted at rest with a key from the environment, never logged, never returned by any API after saving, never shown to other tenants.
 - A tenant-supplied base URL is checked against server-side request forgery: private and link-local addresses are refused unless a development flag is set.
 - On save, a capability check calls the model once: structured output for strong and small, image input for vision. A failing slot cannot be enabled.
-- The embedding model (bge-m3) is local and not tenant-configurable. Tenant text is not sent to any provider the tenant did not choose, except Jev for typed decisions.
+- The embedder is set by the deployer, not per tenant. The default is local. With `EMBEDDER=bge-m3-openrouter`, policy documents and searches go to OpenRouter (zero-retention providers only). Otherwise tenant text is not sent to any provider the tenant did not choose, except Jev for typed decisions.
 
 ### Verification states
 Every fact, citation and recommendation carries one: **Verified**, **Unverified lead**, **Stale**, **Conflicting**, **Could not check**, **Needs CA**. Anything not Verified is shown with its reason and appears in the manual-verification queue (07, 08). A human outcome is written back with name and date.

@@ -310,7 +310,7 @@ export async function loadBooks(formData: FormData): Promise<Loaded> {
   const res = await send("/api/intake/commit", body);
   if (!res.ok) return { error: res.error };
   revalidatePath("/", "layout");
-  return { done: `${res.out.clean} bill${res.out.clean === 1 ? "" : "s"} added.${res.out.already ? ` ${res.out.already} already loaded before, so not counted again.` : ""}`, waiting: res.out.review };
+  return { done: `${res.out.clean} bill${res.out.clean === 1 ? "" : "s"} added.${res.out.already ? ` ${res.out.already} already loaded before, so not counted again.` : ""}${res.out.month_first ? " Dates in this file have the month first (11/25/2026), so they were all read that way." : ""}`, waiting: res.out.review };
 }
 
 export async function loadBill(formData: FormData): Promise<Loaded> {

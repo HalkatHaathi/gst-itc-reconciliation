@@ -42,12 +42,16 @@ def scope_of(fixture: bool, tenant_id: int | None) -> str:
     return "fixture" if fixture else "policy" if tenant_id else "law"
 
 
-def _index(rows: list[dict], embedder) -> None:
+def _embed(rows: list[dict], embedder) -> list:
+    return embedder.embed([f"{r['title']}. " + (f"Section {r['section_ref']}. " if r["section_ref"] else "") + r["text"] for r in rows])
+
+
+def _index(rows: list[dict], embedder, vecs: list | None = None) -> None:
     if not rows:
         return
+    vecs = vecs or _embed(rows, embedder)
     name = qdrant.collection(embedder.name, scope_of(rows[0]["fixture"], rows[0]["tenant_id"]))
     qdrant.ensure(name, embedder.dim)
-    vecs = embedder.embed([f"{r['title']}. " + (f"Section {r['section_ref']}. " if r["section_ref"] else "") + r["text"] for r in rows])
     qdrant.upsert(name, [{"id": r["id"], "vector": {"dense": v.dense, "sparse": {"indices": list(v.sparse), "values": list(v.sparse.values())}},
                           "payload": {"doc_id": r["doc_id"], "fixture": r["fixture"], "tenant_id": r["tenant_id"] or 0, "section_ref": r["section_ref"],
                                       "from_ord": _ord(r["effective_from"]), "to_ord": _ord(r["effective_to"])}} for r, v in zip(rows, vecs)])
@@ -57,16 +61,17 @@ def reindex(conn, scope: str, embedder=None) -> int:
     """Drops one collection and rebuilds it from the chunks in Postgres. Fixes drifted term statistics after many deletions,
     and is how a switch of embedder is carried out (run it again with the new EMBEDDER)."""
     embedder = embedder or get_embedder()
-    qdrant.drop(qdrant.collection(embedder.name, scope))
     where = {"law": "d.tenant_id is null and not d.fixture", "policy": "d.tenant_id is not null and d.effective_to is null and not d.fixture", "fixture": "d.fixture"}[scope]
     docs = conn.execute(f"select d.id, d.title, d.fixture, d.tenant_id, d.effective_from, d.effective_to from source_doc d where {where}").fetchall()
-    n = 0
+    rows = []
     for d in docs:
-        rows = [{**c, "title": d["title"], "doc_id": d["id"], "fixture": d["fixture"], "tenant_id": d["tenant_id"], "effective_from": d["effective_from"], "effective_to": d["effective_to"]}
-                for c in conn.execute("select id, text, section_ref from chunk where doc_id = %s order by ord", (d["id"],)).fetchall()]
-        _index(rows, embedder)
-        n += len(rows)
-    return n
+        rows += [{**c, "title": d["title"], "doc_id": d["id"], "fixture": d["fixture"], "tenant_id": d["tenant_id"], "effective_from": d["effective_from"], "effective_to": d["effective_to"]}
+                 for c in conn.execute("select id, text, section_ref from chunk where doc_id = %s order by ord", (d["id"],)).fetchall()]
+    vecs = _embed(rows, embedder) if rows else []  # before the drop: a failing embedder must not cost the old index
+    qdrant.drop(qdrant.collection(embedder.name, scope))
+    for i in range(0, len(rows), 200):
+        _index(rows[i:i + 200], embedder, vecs[i:i + 200])
+    return len(rows)
 
 
 def remove_fixtures(conn, embedder=None) -> None:

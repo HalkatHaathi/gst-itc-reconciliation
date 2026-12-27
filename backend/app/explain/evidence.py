@@ -30,7 +30,9 @@ def supplied(rec: ExceptionRecord, partner: dict | None, candidates: list[dict])
 EXTRA = {
     "INV_VALUE_DIFF": ("f:delta.", "portal:"),
     "INV_NUMBER_FORMAT": ("f:proposal_tier", "portal:"),
-    "INV_WRONG_GSTIN": ("f:gstin_valid",),
+    "BUY_MANUAL_ENTRY": ("f:proposal_tier", "portal:"),
+    "BUY_PARTIAL_INVNO": ("f:proposal_tier", "portal:"),
+    "INV_WRONG_GSTIN": ("f:gstin_valid", "f:proposal_tier", "portal:"),
     "INV_DUPLICATE": ("f:duplicate",),
     "TIM_PERIOD_MISMATCH": ("f:date_delta_days", "portal:"),
 }

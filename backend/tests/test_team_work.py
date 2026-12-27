@@ -315,3 +315,17 @@ def test_the_excel_file_holds_the_return_figures_and_every_bill(client):
     assert {row[3] for row in tabs["Bills"][1:]} == {"A1", "=1+1", "C1"} and tabs["Not in books"][1][2] == "F1"
     stranger, _ = new_owner(client)
     assert client.get(f"/api/months/{month(client, h)['id']}/export.xlsx", headers=stranger).status_code == 404
+
+
+def test_payment_dates_follow_the_file_and_an_unclear_one_is_not_guessed(client):
+    h, _ = new_owner(client)
+    books(client, h, bill(1, "A1", 1000), bill(2, "B1", 1000))
+    load = lambda *days: client.post("/api/payments/file", json={"name": "p.csv", "text": "Bill no,Payment date,Amount paid\n" + "".join(f"{no},{d},500\n" for no, d in zip(("A1", "B1"), days))}, headers=h).json()
+    assert load("11/06/2025", "11/25/2025")["added"] == 2
+    with connect() as conn:
+        got = conn.execute("select p.paid_on::text as d from payment p join book_record b on b.id = p.book_id where b.tenant_id = (select max(id) from tenant) order by 1").fetchall()
+    assert [g["d"] for g in got] == ["2025-11-06", "2025-11-25"]
+    r = load("25/11/2024", "01/02/2024")  # settled by the first line
+    assert r["added"] == 2 and r["unmatched"] == []
+    r = load("02/01/2024")  # alone it could be either
+    assert r["added"] == 0 and "2024-01-02 or 2024-02-01" in r["unmatched"][0]["why"]

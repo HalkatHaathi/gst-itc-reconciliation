@@ -1,6 +1,6 @@
 """TF-IDF plus logistic regression baseline over a text built from the exception record.
 
-The text holds tokens for the status, validity flags, proposal tier, the size and direction of each difference, and the
+The text holds tokens for the status, validity flags, proposal tier, how the number compares with the look-alike's, the size and direction of each difference, and the
 shape of the invoice number (digits as 9, capitals as A, lower case as a). It never holds supplier names, GSTINs or the
 actual characters of the invoice number, so the model cannot memorise parties.
 """
@@ -23,6 +23,8 @@ def text(r: ExceptionRecord) -> str:
             f"prop_{r.proposal_tier}", f"cand_{min(r.proposal_candidates, 3)}", f"shape_{shape}",
             f"haslower_{any(c.islower() for c in r.invno)}", f"len_{min(len(r.invno) // 4, 4)}"]
     toks += [f"sep_{c}" for c in sorted(set(re.sub(r"[A-Za-z0-9]", "", r.invno))) for c in [{"/": "slash", "-": "dash"}.get(c, "other")]]
+    if r.number_match:
+        toks.append(f"number_{r.number_match}")
     for field, d in sorted(r.deltas.items()):
         rel = abs(float(d)) / max(float(r.taxable), 1.0)
         toks += [f"delta_{field}_{'up' if float(d) > 0 else 'down'}", f"deltasize_{field}_{_bucket(rel)}"]

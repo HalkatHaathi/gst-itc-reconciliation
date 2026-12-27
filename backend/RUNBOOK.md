@@ -54,7 +54,8 @@ Set in `.env` (git-ignored, mode 600). Compose reads it.
 | `APP_AI_DAILY_CALLS_TOTAL` | backend | 500 | Most calls all companies together may make in a day on the shared key. Failed calls count too. |
 | `DEMO_PASSWORD` | backend | unset | Password for the demo logins. Required with `SEED_DEMO=1`; the tests make their own. |
 | `SEED_DEMO` | backend | unset | Set to `1` to load the demo companies and logins (tests and demos only). **Leave unset on a server other people can reach.** |
-| `EMBEDDER` | backend | offline hashing stand-in | Name of the embedder for the law corpus. bge-m3 is not installed. |
+| `EMBEDDER` | backend | `hashing` | How law and policy text is searched. `hashing` is the offline stand-in: words only, nothing leaves the server. `bge-m3-openrouter` also matches by meaning; law text, every company's policy text and the searches go to OpenRouter. `bge-m3` runs locally but is not installed. **After switching, a CA must run `POST /api/law/reindex` once**: until then searches find nothing. |
+| `EMBEDDER_KEY` | backend | unset | OpenRouter key for `bge-m3-openrouter`. Set a credit limit on it at OpenRouter; the app has no cap of its own on these calls. |
 | `LAW_COLLECTION_PREFIX` | backend | built in | Vector collection name prefix (tests use their own). |
 | `ALLOW_PRIVATE_BASE_URL` | backend | unset | Tests only: lets a tenant model base URL point at a private address. **Leave unset anywhere else.** |
 

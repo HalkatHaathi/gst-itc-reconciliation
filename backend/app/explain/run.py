@@ -3,7 +3,7 @@ from decimal import Decimal
 from psycopg.types.json import Jsonb
 
 from ..baseline import local
-from ..match.exceptions import EXCEPTION_STATUSES, ExceptionRecord
+from ..match.exceptions import EXCEPTION_STATUSES, ExceptionRecord, number_match
 from . import actions, evidence, second
 from .router import route, settle
 
@@ -36,7 +36,8 @@ def load_exceptions(conn, tenant_id: int, period: str):
     for r in rows:
         f, mine = r["features"], props.get(r["id"], [])
         rec = ExceptionRecord(r["id"], r["status"], r["duplicate"], f.get("gstin_valid", True), f.get("invno_valid", True), r["invoice_no"],
-                              Decimal(r["taxable"]), dict(f.get("deltas", {})), f.get("date_delta_days"), mine[0]["tier"] if mine else None, len(mine))
+                              Decimal(r["taxable"]), dict(f.get("deltas", {})), f.get("date_delta_days"), mine[0]["tier"] if mine else None, len(mine),
+                              number_match(mine[0]["tier"], r["invoice_no"], [portal[m["portal_id"]]["invoice_no"] for m in mine]) if mine else None)
         yield rec, portal.get(r["partner_id"]), [portal[m["portal_id"]] for m in mine]
 
 
@@ -54,7 +55,7 @@ def explain_month(conn, tenant_id: int, period: str, select=evidence.select_cita
         if rec.book_id in decided:
             continue
         ev = evidence.supplied(rec, partner, cands)
-        cause, p = settle(*local.choose_cause(rec), rec.status, rec.duplicate, known[rec.book_id])
+        cause, p = settle(*local.choose_cause(rec), rec.status, rec.duplicate, known[rec.book_id], rec.lookalike)
         action = actions.ACTIONS[cause]
         if cause == "UNKNOWN" and rec.status == "only_in_books" and known[rec.book_id] in actions.MISSING:
             action = actions.MISSING[known[rec.book_id]]

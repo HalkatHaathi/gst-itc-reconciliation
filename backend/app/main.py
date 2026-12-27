@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from .audit import audit
@@ -12,6 +13,7 @@ from .slots.api import router as slots_router
 from .leakage.api import router as leakage_router
 from .ims.api import router as ims_router
 from .law.api import router as law_router
+from .law.embed import EmbedderUnavailable
 from .policy.api import router as policy_router
 from .freshness.api import router as freshness_router
 from .eligibility.api import router as eligibility_router
@@ -47,6 +49,11 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+@app.exception_handler(EmbedderUnavailable)
+def embedder_unavailable(_, e: EmbedderUnavailable):
+    return JSONResponse({"detail": str(e)}, 503)
 
 
 app.include_router(match_router)

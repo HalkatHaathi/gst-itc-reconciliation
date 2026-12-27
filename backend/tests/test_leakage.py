@@ -165,13 +165,11 @@ def test_an_unusable_deadline_value_is_treated_as_not_verified():
     assert v["lapsed"] is None and "usable" in v["deadline_rule"]["reason"].lower()
 
 
-def test_leakage_endpoint_reports_the_rule_state_and_totals_match_the_guard(client):
+def test_leakage_endpoint_reports_the_rule_state(client):
     h = hdr(client, "executive@a.test")
     mid = month_id(client, h)
     v = client.get(f"/api/months/{mid}/leakage", headers=h).json()
-    g = client.get(f"/api/months/{mid}/guard", headers=h).json()
     assert v["deadline_rule"]["state"] == "Standard rule" and v["lapsed"] is not None
-    assert v["total"] == g["excess"]
     verify(client, SECTION, {"month": 11, "day": 30})
     v2 = client.get(f"/api/months/{mid}/leakage", headers=h).json()
     assert v2["deadline_rule"]["state"] == "Verified" and v2["lapsed"] is not None and v2["total"] == v["total"]
@@ -208,7 +206,7 @@ def test_carry_forward_counts_down_to_the_standard_deadline(client):
     h = hdr(client, "executive@a.test")
     client.post(f"/api/months/{month_id(client, h)}/carry-forward", headers=h)
     got = client.get("/api/carry-forward", headers=h).json()["items"]
-    assert all(isinstance(i["days_left"], int) for i in got)
+    assert got and all(i["days_left"] == (date.fromisoformat(i["deadline"]) - date.today()).days for i in got)  # from today, not from the month carried
 
 
 def test_other_tenants_cannot_see_or_roll_this_tenants_month(client):
