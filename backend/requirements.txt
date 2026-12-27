@@ -1,6 +1,6 @@
 fastapi==0.168.*
 starlette==1.11.*
-uvicorn==0.34.*
+uvicorn==0.58.*
 psycopg[binary]==3.2.*
 pytest==9.*
 httpx==0.28.*
